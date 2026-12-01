@@ -6,7 +6,7 @@
 
 Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification, a Twitter Spaces discovery bot and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.
 
-**27** systems documented · **34** original diagrams · **AWS** Certified Solutions Architect, Associate
+**28** systems documented · **35** original diagrams · **AWS** Certified Solutions Architect, Associate
 
 **View the rendered page:** open [`index.html`](index.html), or the GitHub Pages site if enabled for this repo.
 
@@ -38,6 +38,7 @@ Original architecture work across three companies and fifteen years: a financial
     - [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline)
   - [Domain 2 · Platform architecture](#domain-2--platform-architecture)
     - [Incluzion Platform Map](#incluzion-platform-map)
+    - [Self-Hosted n8n Platform](#self-hosted-n8n-platform)
     - [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot)
     - [SpaceDownloadr](#spacedownloadr)
   - [Domain 3 · Product specification](#domain-3--product-specification)
@@ -83,6 +84,7 @@ Which architecture patterns each diagram shows. A filled dot means the pattern i
 | [Getro Job Import Workflow](#getro-job-import-workflow) |  | ○ | ● | ● |  |  |  |  |
 | [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline) |  | ○ | ● | ● |  | ● |  |  |
 | [Incluzion Platform Map](#incluzion-platform-map) |  |  | ● | ○ |  | ● | ○ | ○ |
+| [Self-Hosted n8n Platform](#self-hosted-n8n-platform) |  |  | ● | ○ |  | ● |  |  |
 | [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot) |  |  | ● |  |  | ● |  |  |
 | [SpaceDownloadr](#spacedownloadr) | ○ |  | ● | ○ |  | ● |  | ● |
 | [Split Placement Network](#split-placement-network) |  |  |  |  |  |  | ● | ○ |
@@ -136,7 +138,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 </details>
 
 <details>
-<summary><b>API / webhook integration</b> (18 core, 7 supporting)</summary>
+<summary><b>API / webhook integration</b> (19 core, 7 supporting)</summary>
 
 - ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Stripe webhooks post straight into HubSpot workflows
 - ● [Conversion Attribution Pipeline](#conversion-attribution-pipeline): Server-side events to the Meta and Google Ads APIs
@@ -150,6 +152,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 - ● [Getro Job Import Workflow](#getro-job-import-workflow): Fetch, classify and POST each job to the site endpoint
 - ● [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline): Twitter, Nimble, MonkeyLearn and Amazon Comprehend
 - ● [Incluzion Platform Map](#incluzion-platform-map): Extension to CRM to job API, with the URL written back
+- ● [Self-Hosted n8n Platform](#self-hosted-n8n-platform): Webhook-chained workflows and n8n's own executions API
 - ● [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot): Twitter Spaces lookups, webhook-chained workflows and MySQL
 - ● [SpaceDownloadr](#spacedownloadr): Twitter lookups and a downloader endpoint
 - ● [Cell Pay Distribution Platform](#cell-pay-distribution-platform): Gateway and airtime API credentials supplied per partner
@@ -167,7 +170,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 </details>
 
 <details>
-<summary><b>Idempotent import &amp; dedupe</b> (7 core, 3 supporting)</summary>
+<summary><b>Idempotent import &amp; dedupe</b> (7 core, 4 supporting)</summary>
 
 - ● [HubSpot Revenue Data Model](#hubspot-revenue-data-model): One join key and cross-platform IDs tie records to one person and class
 - ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Unique test key, so retried events update instead of duplicating
@@ -178,6 +181,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 - ● [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline): Sheet and CRM lookups drop repeats before classification
 - ○ [Member Lifecycle & Retention](#member-lifecycle--retention): Only changed dates are pushed, using an hourly diff hash
 - ○ [Incluzion Platform Map](#incluzion-platform-map): Contact ID and status logged for every import
+- ○ [Self-Hosted n8n Platform](#self-hosted-n8n-platform): Overlap guard stops a second run of the same work
 - ○ [SpaceDownloadr](#spacedownloadr): MySQL check for an existing Space ID
 
 </details>
@@ -196,7 +200,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 </details>
 
 <details>
-<summary><b>Event-driven automation</b> (16 core, 1 supporting)</summary>
+<summary><b>Event-driven automation</b> (17 core, 1 supporting)</summary>
 
 - ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): A master router sends buyers to the right fulfillment workflow
 - ● [Conversion Attribution Pipeline](#conversion-attribution-pipeline): A settled payment or lead triggers the ad-platform event
@@ -207,6 +211,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 - ● [Salesforce Referral-to-Delivery](#salesforce-referral-to-delivery): Closed Won triggers a Flow that creates the project
 - ● [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline): Scheduled searches start each run, with an overlap guard
 - ● [Incluzion Platform Map](#incluzion-platform-map): A captured post starts the listing, write-back and reply
+- ● [Self-Hosted n8n Platform](#self-hosted-n8n-platform): Schedules and webhooks start every run
 - ● [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot): Eight workflows start each other by webhook
 - ● [SpaceDownloadr](#spacedownloadr): A tagged tweet starts the download request
 - ● [Speed-to-Lead Automation](#speed-to-lead-automation): Opt-in, booking and confirmation each start a branch
@@ -684,7 +689,7 @@ flowchart LR
 
 <sub>2019 to 2022 · CEO / Founder, then CTO</sub>
 
-A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the four 2021 to 2022 n8n systems are redrawn from screen recordings.
+A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the five 2021 to 2022 n8n systems are drawn from screen recordings, exports and forum posts.
 
 ### Domain 1 · Data integration
 
@@ -962,6 +967,73 @@ sequenceDiagram
   B->>N: GET job URL
   B->>S: Reply with CTA + listing link
   P-->>P: Log status to tracking dashboard
+```
+
+</details>
+
+#### Self-Hosted n8n Platform
+
+*The AWS server and operating rules under the Incluzion automations: one self-hosted n8n instance that ran the jobs, Spaces, SpaceDownloadr and job import workflows.*
+
+<sub>Source: n8n community threads (Sept 2021 to Apr 2022), n8n screen recordings and execution IDs (Dec 2021 to Mar 2022); diagram drawn from them · Ran the server and built the workflows</sub>
+
+**Problem**
+
+The first flows ran in Zapier. Moving to self-hosted n8n gave full control of loops, custom code and custom nodes, but the server, its databases, timeouts, rate limits and overlapping runs became our problem to solve.
+
+**Design**
+
+- **Server:** n8n installed with npm on an AWS Lightsail instance, behind its own subdomain, with PostgreSQL as the n8n database. The plan in October 2021 was 2 GB of memory and 1 vCPU.
+- **Application data:** a separate AWS Lightsail database holds what the workflows look up, such as followed accounts and processed items.
+- **Chaining:** large jobs are split into numbered workflows that start each other by webhook instead of one long run.
+- **Overlap guard:** a first workflow reads n8n's own executions and checks for running and waiting runs before work starts.
+- **Rate limits:** two sets of credentials, a check for too-many-requests responses, and wait steps.
+- **Failure handling:** retry on fail on database steps, after a longer timeout alone didn't fix them.
+
+**What the data showed**
+
+| Measure | Value |
+| --- | --- |
+| Runs, whole instance, Dec 12, 2021 to Mar 24, 2022 | about 293,000, from execution IDs |
+| Average over those 102 days | about 2,900 a day |
+| n8n versions seen over the period | 0.151 to 0.169 |
+
+**What broke**
+
+- A workflow ran twice at once, although its schedule was 18 minutes apart. The overlap guard followed within days.
+- The guard missed runs in wait status. The endpoint was wrong and its filters weren't applied; a corrected endpoint and a version update fixed it.
+- The guard first let a run start while two others were running; comparing workflow IDs as text fixed the match.
+- Long runs stopped with a timeout message, and the workflow timeout setting was the suspect.
+- MySQL steps began failing with connection timeouts in April 2022. Raising the timeout changed the error; retry on fail appeared to clear it.
+
+**What I'd change**
+
+- Run n8n in queue mode with workers, and set a concurrency limit per workflow instead of a hand-built guard.
+- Keep exported workflows in version control, so the system can be rebuilt after the server is gone.
+- Add alarms on failed runs, memory and database connections.
+- Keep credentials in a secrets store and rotate them.
+
+**Patterns:** Self-hosted automation · AWS Lightsail · Concurrency control · Retry and timeout handling · Rate-limit handling · Separate system and application databases
+
+> "Running it ourselves meant the failures were ours too. Two runs at once, rate limits, database timeouts: each one became a rule on the platform instead of a fix in one workflow."
+
+![Self-hosted n8n platform diagram](diagrams/28-self-hosted-n8n-platform.svg)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```text
+flowchart TD
+  S[Schedules and webhooks] --> G{Same work already<br/>running or waiting?}
+  G -- Yes --> X[Stop, wait for next schedule]
+  G -- No --> N[Self-hosted n8n<br/>on AWS Lightsail]
+  N <--> P[(PostgreSQL<br/>n8n database)]
+  N <--> M[(MySQL on Lightsail<br/>application data)]
+  N --> A[API and database steps]
+  A --> R{Too many requests<br/>or timeout?}
+  R -- Too many requests --> B[Second credentials or wait] --> A
+  R -- Timeout --> T[Retry on fail] --> A
+  R -- No --> O[Posts, contacts, jobs, files]
 ```
 
 </details>

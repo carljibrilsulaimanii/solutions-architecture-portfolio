@@ -101,8 +101,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
   <h1>C. Jibril Sulaiman II<br>Systems &amp; Integration Architecture</h1>
   <p>Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification, a Twitter Spaces discovery bot and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.</p>
   <div class="meta">
-    <span><b>27</b> systems documented</span>
-    <span><b>34</b> original diagrams</span>
+    <span><b>28</b> systems documented</span>
+    <span><b>35</b> original diagrams</span>
     <span><b>AWS</b> Certified Solutions Architect, Associate</span>
   </div>
 </header>
@@ -133,6 +133,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <tr><td><a href="#getro-import">Getro Job Import Workflow</a></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td></td></tr>
       <tr><td><a href="#remote-jobs">Remote-Jobs Signal Pipeline</a></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td><a href="#platform">Incluzion Platform Map</a></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#n8n-platform">Self-Hosted n8n Platform</a></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td><a href="#spaces-discovery">Twitter Spaces Discovery Bot</a></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td><a href="#spacedownloadr">SpaceDownloadr</a></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
       <tr><td><a href="#split">Split Placement Network</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td></tr>
@@ -178,7 +179,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot half"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Search results reshaped to a fixed set of fields</li>
       <li><span class="dot half"></span> <a href="#ivr">Pay-by-Phone IVR</a>: One call-detail record per call</li>
     </ul></details>
-    <details><summary>API / webhook integration <span>18 core, 7 supporting</span></summary><ul>
+    <details><summary>API / webhook integration <span>19 core, 7 supporting</span></summary><ul>
       <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Stripe webhooks post straight into HubSpot workflows</li>
       <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: Server-side events to the Meta and Google Ads APIs</li>
       <li><span class="dot"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: One router for Mighty Networks webhooks, plus Stripe events</li>
@@ -191,6 +192,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot"></span> <a href="#getro-import">Getro Job Import Workflow</a>: Fetch, classify and POST each job to the site endpoint</li>
       <li><span class="dot"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Twitter, Nimble, MonkeyLearn and Amazon Comprehend</li>
       <li><span class="dot"></span> <a href="#platform">Incluzion Platform Map</a>: Extension to CRM to job API, with the URL written back</li>
+      <li><span class="dot"></span> <a href="#n8n-platform">Self-Hosted n8n Platform</a>: Webhook-chained workflows and n8n's own executions API</li>
       <li><span class="dot"></span> <a href="#spaces-discovery">Twitter Spaces Discovery Bot</a>: Twitter Spaces lookups, webhook-chained workflows and MySQL</li>
       <li><span class="dot"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: Twitter lookups and a downloader endpoint</li>
       <li><span class="dot"></span> <a href="#cellpay">Cell Pay Distribution Platform</a>: Gateway and airtime API credentials supplied per partner</li>
@@ -205,7 +207,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: Number and PIN validators sold in bulk, scoped</li>
       <li><span class="dot half"></span> <a href="#features">Feature Marketplace Sketch</a>: Twitter messages and Dropbox delivery</li>
     </ul></details>
-    <details><summary>Idempotent import &amp; dedupe <span>7 core, 3 supporting</span></summary><ul>
+    <details><summary>Idempotent import &amp; dedupe <span>7 core, 4 supporting</span></summary><ul>
       <li><span class="dot"></span> <a href="#hubspot-model">HubSpot Revenue Data Model</a>: One join key and cross-platform IDs tie records to one person and class</li>
       <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Unique test key, so retried events update instead of duplicating</li>
       <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: One event per settled payment, one per lead</li>
@@ -215,6 +217,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Sheet and CRM lookups drop repeats before classification</li>
       <li><span class="dot half"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: Only changed dates are pushed, using an hourly diff hash</li>
       <li><span class="dot half"></span> <a href="#platform">Incluzion Platform Map</a>: Contact ID and status logged for every import</li>
+      <li><span class="dot half"></span> <a href="#n8n-platform">Self-Hosted n8n Platform</a>: Overlap guard stops a second run of the same work</li>
       <li><span class="dot half"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: MySQL check for an existing Space ID</li>
     </ul></details>
     <details><summary>Multi-tenant / white label <span>5 core, 2 supporting</span></summary><ul>
@@ -226,7 +229,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot half"></span> <a href="#email-infra">Email Infrastructure Re-architecture</a>: Separate sending subdomains keep marketing away from corporate mail</li>
       <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: White-label options for IVR and call center</li>
     </ul></details>
-    <details><summary>Event-driven automation <span>16 core, 1 supporting</span></summary><ul>
+    <details><summary>Event-driven automation <span>17 core, 1 supporting</span></summary><ul>
       <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: A master router sends buyers to the right fulfillment workflow</li>
       <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: A settled payment or lead triggers the ad-platform event</li>
       <li><span class="dot"></span> <a href="#free-class">Free Class Engine</a>: Registration, attendance and replay each start their own nurture</li>
@@ -236,6 +239,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot"></span> <a href="#salesforce">Salesforce Referral-to-Delivery</a>: Closed Won triggers a Flow that creates the project</li>
       <li><span class="dot"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Scheduled searches start each run, with an overlap guard</li>
       <li><span class="dot"></span> <a href="#platform">Incluzion Platform Map</a>: A captured post starts the listing, write-back and reply</li>
+      <li><span class="dot"></span> <a href="#n8n-platform">Self-Hosted n8n Platform</a>: Schedules and webhooks start every run</li>
       <li><span class="dot"></span> <a href="#spaces-discovery">Twitter Spaces Discovery Bot</a>: Eight workflows start each other by webhook</li>
       <li><span class="dot"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: A tagged tweet starts the download request</li>
       <li><span class="dot"></span> <a href="#lead">Speed-to-Lead Automation</a>: Opt-in, booking and confirmation each start a branch</li>
@@ -723,7 +727,7 @@ flowchart LR
   <div class="era-head">
     <span class="label">2019 to 2022 · CEO / Founder, then CTO</span>
     <h2>Incluzion (Spendwith Corp) and client systems</h2>
-    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the four 2021 to 2022 n8n systems are redrawn from screen recordings.</p>
+    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the five 2021 to 2022 n8n systems are drawn from screen recordings, exports and forum posts.</p>
   </div>
 
   <!-- DOMAIN 1 -->
@@ -981,6 +985,67 @@ sequenceDiagram
   B->>N: GET job URL
   B->>S: Reply with CTA + listing link
   P-->>P: Log status to tracking dashboard
+</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys" id="n8n-platform">
+      <div class="sys-head">
+        <h3>Self-Hosted n8n Platform</h3>
+        <p class="sub">The AWS server and operating rules under the Incluzion automations: one self-hosted n8n instance that ran the jobs, Spaces, SpaceDownloadr and job import workflows.</p>
+        <div class="src"><span>Source: n8n community threads (Sept 2021 to Apr 2022), n8n screen recordings and execution IDs (Dec 2021 to Mar 2022); diagram drawn from them · Ran the server and built the workflows</span></div>
+      </div>
+      <div class="sys-body">
+        <div>
+          <h4>Problem</h4>
+          <p>The first flows ran in Zapier. Moving to self-hosted n8n gave full control of loops, custom code and custom nodes, but the server, its databases, timeouts, rate limits and overlapping runs became our problem to solve.</p>
+          <h4>Design</h4>
+          <ul>
+            <li><b>Server:</b> n8n installed with npm on an AWS Lightsail instance, behind its own subdomain, with PostgreSQL as the n8n database. The plan in October 2021 was 2 GB of memory and 1 vCPU.</li>
+            <li><b>Application data:</b> a separate AWS Lightsail database holds what the workflows look up, such as followed accounts and processed items.</li>
+            <li><b>Chaining:</b> large jobs are split into numbered workflows that start each other by webhook instead of one long run.</li>
+            <li><b>Overlap guard:</b> a first workflow reads n8n's own executions and checks for running and waiting runs before work starts.</li>
+            <li><b>Rate limits:</b> two sets of credentials, a check for too-many-requests responses, and wait steps.</li>
+            <li><b>Failure handling:</b> retry on fail on database steps, after a longer timeout alone didn't fix them.</li>
+          </ul>
+          <h4>What the data showed</h4>
+          <ul>
+            <li>Runs, whole instance, Dec 12, 2021 to Mar 24, 2022: <b>about 293,000, from execution IDs</b></li>
+            <li>Average over those 102 days: <b>about 2,900 a day</b></li>
+            <li>n8n versions seen over the period: <b>0.151 to 0.169</b></li>
+          </ul>
+          <h4>What broke</h4>
+          <ul>
+            <li>A workflow ran twice at once, although its schedule was 18 minutes apart. The overlap guard followed within days.</li>
+            <li>The guard missed runs in wait status. The endpoint was wrong and its filters weren't applied; a corrected endpoint and a version update fixed it.</li>
+            <li>The guard first let a run start while two others were running; comparing workflow IDs as text fixed the match.</li>
+            <li>Long runs stopped with a timeout message, and the workflow timeout setting was the suspect.</li>
+            <li>MySQL steps began failing with connection timeouts in April 2022. Raising the timeout changed the error; retry on fail appeared to clear it.</li>
+          </ul>
+          <h4>What I'd change</h4>
+          <ul>
+            <li>Run n8n in queue mode with workers, and set a concurrency limit per workflow instead of a hand-built guard.</li>
+            <li>Keep exported workflows in version control, so the system can be rebuilt after the server is gone.</li>
+            <li>Add alarms on failed runs, memory and database connections.</li>
+            <li>Keep credentials in a secrets store and rotate them.</li>
+          </ul>
+          <div class="chips"><span class="chip">Self-hosted automation</span><span class="chip">AWS Lightsail</span><span class="chip">Concurrency control</span><span class="chip">Retry and timeout handling</span><span class="chip">Rate-limit handling</span><span class="chip">Separate system and application databases</span></div>
+          <p class="talk">"Running it ourselves meant the failures were ours too. Two runs at once, rate limits, database timeouts: each one became a rule on the platform instead of a fix in one workflow."</p>
+        </div>
+        <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  S[Schedules and webhooks] --> G{Same work already<br/>running or waiting?}
+  G -- Yes --> X[Stop, wait for next schedule]
+  G -- No --> N[Self-hosted n8n<br/>on AWS Lightsail]
+  N &lt;--&gt; P[(PostgreSQL<br/>n8n database)]
+  N &lt;--&gt; M[(MySQL on Lightsail<br/>application data)]
+  N --> A[API and database steps]
+  A --> R{Too many requests<br/>or timeout?}
+  R -- Too many requests --> B[Second credentials or wait] --> A
+  R -- Timeout --> T[Retry on fail] --> A
+  R -- No --> O[Posts, contacts, jobs, files]
 </pre>
         </div>
       </div>
