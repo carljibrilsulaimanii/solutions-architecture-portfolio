@@ -92,10 +92,10 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
 <header class="mast">
   <span class="label">Design archive, 2011 to 2026 · organized for solutions architecture roles</span>
   <h1>C. Jibril Sulaiman II<br>Systems &amp; Integration Architecture</h1>
-  <p>Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.</p>
+  <p>Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification, a Twitter Spaces discovery bot and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.</p>
   <div class="meta">
-    <span><b>25</b> systems documented</span>
-    <span><b>32</b> original diagrams</span>
+    <span><b>26</b> systems documented</span>
+    <span><b>33</b> original diagrams</span>
     <span><b>AWS</b> Certified Solutions Architect, Associate</span>
   </div>
 </header>
@@ -125,6 +125,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <tr><td>Job Import Pipeline</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
       <tr><td>Remote-Jobs Signal Pipeline</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td>Incluzion Platform Map</td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot half"></span></td></tr>
+      <tr><td>Twitter Spaces Discovery Bot</td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td>SpaceDownloadr</td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
       <tr><td>Split Placement Network</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td></tr>
       <tr><td>Segmented GTM Funnel</td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td></tr>
@@ -594,7 +595,7 @@ flowchart LR
   <div class="era-head">
     <span class="label">2019 to 2022 · CEO / Founder, then CTO</span>
     <h2>Incluzion (Spendwith Corp) and client systems</h2>
-    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the two 2021 to 2022 n8n systems are redrawn from screen recordings.</p>
+    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the three 2021 to 2022 n8n systems are redrawn from screen recordings.</p>
   </div>
 
   <!-- DOMAIN 1 -->
@@ -687,7 +688,7 @@ flowchart TD
       <div class="sys-head">
         <h3>Remote-Jobs Signal Pipeline</h3>
         <p class="sub">Keyword searches on Twitter, filtered by a trained text classifier, so hiring managers' posts become CRM contacts and noise doesn't.</p>
-        <div class="src"><span>Source: n8n and Zapier screen recordings (Sept to Dec 2021), Amazon Comprehend batch output and AWS usage export (Nov 2021); diagram redrawn from the recordings · Built the workflows and trained the classifier; custom MonkeyLearn and Nimble n8n nodes written by developers</span></div>
+        <div class="src"><span>Source: n8n and Zapier screen recordings (Sept to Dec 2021), an exported n8n workflow (Oct 2021), a workflow list (Nov 2021), Amazon Comprehend batch output and AWS usage export (Nov 2021); diagram redrawn from the recordings · Built the workflows and trained the classifier; custom MonkeyLearn and Nimble n8n nodes written by developers</span></div>
       </div>
       <div class="sys-body">
         <div>
@@ -699,6 +700,7 @@ flowchart TD
             <li><b>Version 2, self-hosted n8n on AWS Lightsail:</b> one workflow per search phrase (numbered up to 14), with PostgreSQL as the n8n database.</li>
             <li>Each scheduled run searches Twitter, reshapes the result and handles one tweet at a time. Batching one by one was a fix: sending all new tweets through together made the CRM lookup return several matches and broke the steps after it.</li>
             <li>The cheap checks come first. A sheet lookup and a Nimble lookup drop tweets and authors already handled, so the classifier sees only new ones.</li>
+            <li>An exported draft from October 2021 remembers the tweet IDs of the last run so repeats stop there, then drops accounts whose handle or name marks them as job bots or boards.</li>
             <li>Wait steps and branches space out API calls.</li>
             <li><b>Classifier, round 1 (MonkeyLearn):</b> a two-label model, <span class="mono">remote_tweet</span> and <span class="mono">not_remote_tweet</span>.</li>
             <li><b>Classifier, round 2 (Amazon Comprehend):</b> a custom classifier trained on tagged tweets, tested as a batch job and behind real-time endpoints, then switched off because always-on endpoints cost too much for this volume.</li>
@@ -789,6 +791,64 @@ sequenceDiagram
   B->>N: GET job URL
   B->>S: Reply with CTA + listing link
   P-->>P: Log status to tracking dashboard
+</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys" id="spaces-discovery">
+      <div class="sys-head">
+        <h3>Twitter Spaces Discovery Bot</h3>
+        <p class="sub">A chain of n8n workflows that found live and scheduled Twitter Spaces for an audience, kept the ones hosted by accounts it followed, screened the titles and posted them.</p>
+        <div class="src"><span>Source: n8n screen recordings (Dec 2021 to Jan 2022), an exported sample workflow and workflow list (Dec 2021) and n8n community threads; diagram redrawn from the recordings · Created the account and built the n8n workflows; a developer wrote the term-check function and helped with the nested loops</span></div>
+      </div>
+      <div class="sys-body">
+        <div>
+          <h4>Problem</h4>
+          <p>Twitter Spaces were live audio rooms that were easy to miss. The Black Spaces account was set up to find relevant rooms and share them without someone searching all day. Search alone returned too much, so the account needed a rule for which rooms to trust and a screen for offensive titles.</p>
+          <h4>Design</h4>
+          <ul>
+            <li><b>Numbered workflows:</b> search terms were split across eight numbered workflows that ran in order, each started by webhook.</li>
+            <li><b>Overlap guard:</b> the first workflow reads n8n's executions list and checks for running and waiting runs before a new pass starts.</li>
+            <li><b>Trust rule:</b> a Space qualifies if its host or a co-host is an account the bot follows.</li>
+            <li><b>Co-host check:</b> Twitter's lookup showed whether someone was the host but not a co-host, so the workflow splits out each co-host ID and looks it up in a MySQL table of followed accounts.</li>
+            <li><b>Rate limits:</b> the lookup step checks for Twitter's too-many-requests response and has a second set of credentials to continue with.</li>
+            <li><b>Title screen:</b> titles are checked against a list of derogatory terms, held in Google Sheets first and then MySQL.</li>
+            <li><b>Language step:</b> the career version also sends text to Google Cloud Natural Language.</li>
+            <li><b>Post:</b> the account posts the Space with its title and the start time in Eastern and UTC.</li>
+            <li><b>Second audience:</b> a separate career workflow used the same checks for job-related Spaces.</li>
+          </ul>
+          <h4>What broke</h4>
+          <ul>
+            <li>A loop over co-hosts inside a loop over Spaces dropped data: with two co-hosts, the second ID came through empty or repeated. The pattern was rebuilt in a small test workflow to isolate it.</li>
+            <li>The term check matched parts of words. It flagged "How to Break into Google AMA" because a listed term appears inside "How".</li>
+            <li>The same filter was copied into several workflows, so one fix had to be repeated in each.</li>
+            <li>A reconnected merge node crashed a run in December 2021.</li>
+          </ul>
+          <h4>What I'd change</h4>
+          <ul>
+            <li>Match whole words, and log the title and matched term for review.</li>
+            <li>Put the filter and co-host check in one shared sub-workflow.</li>
+            <li>Replace the nested loops with one SQL query that takes the host and all co-host IDs together.</li>
+            <li>Use one queue with a concurrency limit instead of checking the executions list.</li>
+          </ul>
+          <div class="chips"><span class="chip">Scheduled discovery</span><span class="chip">Allow-list trust rule</span><span class="chip">Nested loop handling</span><span class="chip">Rate-limit handling</span><span class="chip">Overlap guard</span><span class="chip">Content screening</span></div>
+          <p class="talk">"Twitter could tell me if someone was the host, but not a co-host. I kept the accounts we followed in MySQL and checked each co-host ID there, so a Space still counted when a trusted person was co-hosting."</p>
+        </div>
+        <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  T[Trigger: Clean Up workflow] --> G{Executions running<br/>or waiting?}
+  G -- Yes --> X[Stop]
+  G -- No --> S[Numbered search workflows<br/>chained by webhook]
+  S --> L[Twitter Spaces lookup<br/>second credential set if rate limited]
+  L --> C[Split out co-host IDs]
+  C --> M[(MySQL: followed accounts)]
+  M --> Q{Host or any<br/>co-host followed?}
+  Q -- No --> X2[Skip]
+  Q -- Yes --> F{Title passes<br/>term filter?}
+  F -- No --> X2
+  F -- Yes --> P[Post with title<br/>and start time]
 </pre>
         </div>
       </div>
