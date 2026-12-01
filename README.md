@@ -6,7 +6,7 @@
 
 Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform, and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.
 
-**23** systems documented · **30** original diagrams · **AWS** Certified Solutions Architect, Associate
+**24** systems documented · **31** original diagrams · **AWS** Certified Solutions Architect, Associate
 
 **View the rendered page:** open [`index.html`](index.html), or the GitHub Pages site if enabled for this repo.
 
@@ -27,9 +27,10 @@ Which architecture patterns each diagram shows. A filled dot means the pattern i
 | Email Infrastructure |  |  | ○ |  | ● | ○ |  |  |
 | CRM Consolidation & Migration |  | ● | ● | ● |  | ○ |  |  |
 | Salesforce Referral-to-Delivery |  | ○ | ● |  |  | ● | ○ |  |
-| **Incluzion and client work · c. 2019–2021** | | | | | | | | |
+| **Incluzion and client work · c. 2019–2022** | | | | | | | | |
 | ATS Translator API |  | ● | ● |  |  |  |  |  |
 | Job Import Pipeline |  | ○ | ● | ● | ● |  |  |  |
+| Remote-Jobs Signal Pipeline |  | ○ | ● | ● |  | ● |  |  |
 | Incluzion Platform Map |  |  | ● | ○ |  | ● | ○ | ○ |
 | Split Placement Network |  |  |  |  |  |  | ● | ○ |
 | Segmented GTM Funnel |  |  |  |  | ● |  |  | ● |
@@ -476,7 +477,7 @@ flowchart LR
 
 ## Incluzion (Spendwith Corp) and client systems
 
-<sub>2019 to 2021 · CEO / Founder, then CTO</sub>
+<sub>2019 to 2022 · CEO / Founder, then CTO</sub>
 
 A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Diagrams below are clean redraws of the original Lucid files; originals are linked on each record.
 
@@ -570,6 +571,74 @@ flowchart TD
 <table>
 <tr><td align="center" valign="top"><a href="pc/incluzion-amplification.jpg"><img src="pc/incluzion-amplification.jpg" alt="Aggregation and amplification slide: portfolio companies flow into Incluzion and out to DEI channels" width="180"></a><br><sub>Aggregation &amp; amplification</sub></td><td align="center" valign="top"><a href="pc/incluzion-three-steps.jpg"><img src="pc/incluzion-three-steps.jpg" alt="Three-step slide: define network, auto-sync daily, amplify" width="180"></a><br><sub>Define, sync daily, amplify</sub></td></tr>
 </table>
+
+#### Remote-Jobs Signal Pipeline
+
+*Keyword searches on Twitter, filtered by a trained text classifier, so hiring managers' posts become CRM contacts and noise doesn't.*
+
+<sub>Source: n8n and Zapier screen recordings (Sept to Dec 2021), Amazon Comprehend batch output and AWS usage export (Nov 2021); diagram redrawn from the recordings · Built the workflows and trained the classifier; custom MonkeyLearn and Nimble n8n nodes written by developers</sub>
+
+**Problem**
+
+Hiring managers announce remote openings in tweets. A search for "hiring" and "remote" also returns job seekers, spam and on-site roles ("not accepting remote candidates" matches too). Keywords alone couldn't decide which authors belonged in the CRM.
+
+**Design**
+
+- **Version 1, Zapier:** Twitter search, Google Sheets lookup, a filter, MonkeyLearn classification, then a Nimble contact.
+- **Version 2, self-hosted n8n on AWS Lightsail:** one workflow per search phrase (numbered up to 14), with PostgreSQL as the n8n database.
+- Each scheduled run searches Twitter, reshapes the result and handles one tweet at a time. Batching one by one was a fix: sending all new tweets through together made the CRM lookup return several matches and broke the steps after it.
+- The cheap checks come first. A sheet lookup and a Nimble lookup drop tweets and authors already handled, so the classifier sees only new ones.
+- Wait steps and branches space out API calls.
+- **Classifier, round 1 (MonkeyLearn):** a two-label model, `remote_tweet` and `not_remote_tweet`.
+- **Classifier, round 2 (Amazon Comprehend):** a custom classifier trained on tagged tweets, tested as a batch job and behind real-time endpoints, then switched off because always-on endpoints cost too much for this volume.
+- On the shared instance, a guard workflow checks for running or waiting executions before starting, so runs don't overlap.
+
+**What the data showed**
+
+| Measure | Value |
+| --- | --- |
+| Batch predictions reviewed | 22,043 |
+| Predicted `remote_tweet` / `not_remote_tweet` | 13,599 / 3,566 |
+| Predicted a third label, `Link`, that the two-label design didn't include | 4,878 (22%) |
+| Verified training file that followed | 9,609 rows, two labels only |
+| Comprehend training time billed, Nov 2 to 6, 2021 | about 10.3 hours |
+| Real-time endpoints billed, Nov 2 to 11, 2021 | about 577 endpoint-hours |
+| n8n runs, whole instance, Dec 12, 2021 to Mar 24, 2022 | about 293,000, from execution IDs |
+
+The `Link` label is the useful finding. 95% of top scores were 0.9 or higher, so confidence alone hides it; a count by label in a later review of the saved output shows it.
+
+**What I'd change**
+
+- The verified training file still has 1,596 duplicate rows, and 86% of rows carry one label. Remove duplicates and balance the classes before training.
+- Keep a labelled test set. The files I have show predictions and confidence, not accuracy.
+- Start with scheduled batch jobs. Real-time endpoints bill by time whether or not tweets arrive, which is the cost that ended the Comprehend test.
+- Replace the sheet lookup with a database key on tweet ID.
+
+**Patterns:** Stream filtering · Dedupe before paid calls · Text classification · Training-data quality · Overlap guard · No-code to self-hosted migration · Cost-driven design
+
+> "The model looked confident. When I went back through the saved output, 22% of predictions carried a label that wasn't in the design. Now I check label counts before I trust scores."
+
+![Remote-Jobs Signal Pipeline diagram](diagrams/24-remote-jobs-signal-pipeline.svg)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```text
+flowchart TD
+  C[Schedule: one workflow per search phrase] --> T[Twitter search]
+  T --> F[Reshape fields] --> B[One tweet at a time]
+  B --> S{Already in the sheet?}
+  S -- Yes --> B
+  S -- No --> N{Author already in Nimble?}
+  N -- Yes --> B
+  N -- No --> K[Text classifier<br/>MonkeyLearn, then Amazon Comprehend]
+  K --> R{remote_tweet?}
+  R -- No --> B
+  R -- Yes --> W[Log to sheet, add Nimble contact] --> B
+  W -. tagged tweets .-> Q[Training data] -. retrain .-> K
+```
+
+</details>
 
 ### Domain 2 · Platform architecture
 
