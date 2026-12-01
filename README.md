@@ -6,9 +6,59 @@
 
 Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification, a Twitter Spaces discovery bot and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.
 
-**26** systems documented · **33** original diagrams · **AWS** Certified Solutions Architect, Associate
+**27** systems documented · **34** original diagrams · **AWS** Certified Solutions Architect, Associate
 
 **View the rendered page:** open [`index.html`](index.html), or the GitHub Pages site if enabled for this repo.
+
+## Table of contents
+
+- [Pattern coverage](#pattern-coverage)
+  - [Pattern references](#pattern-references)
+- [Revenue systems for a financial education company](#revenue-systems-for-a-financial-education-company)
+  - [Domain 1 · Data model, revenue & attribution](#domain-1--data-model-revenue--attribution)
+    - [HubSpot Revenue Data Model](#hubspot-revenue-data-model)
+    - [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing)
+    - [Conversion Attribution Pipeline](#conversion-attribution-pipeline)
+  - [Domain 2 · Funnel engine & member lifecycle](#domain-2--funnel-engine--member-lifecycle)
+    - [Free Class Engine](#free-class-engine)
+    - [Member Lifecycle & Retention](#member-lifecycle--retention)
+  - [Domain 3 · Conversations, sales routing & AI agents](#domain-3--conversations-sales-routing--ai-agents)
+    - [Sales Routing & Conversations](#sales-routing--conversations)
+    - [Conversational AI & Knowledge Pipeline](#conversational-ai--knowledge-pipeline)
+  - [Domain 4 · Platform operations & migration](#domain-4--platform-operations--migration)
+    - [Email Infrastructure Re-architecture](#email-infrastructure-re-architecture)
+    - [CRM Consolidation & Platform Migration](#crm-consolidation--platform-migration)
+  - [Independent build · Sept 2026](#independent-build--sept-2026)
+    - [Salesforce Referral-to-Delivery](#salesforce-referral-to-delivery)
+- [Incluzion (Spendwith Corp) and client systems](#incluzion-spendwith-corp-and-client-systems)
+  - [Domain 1 · Data integration](#domain-1--data-integration)
+    - [ATS Translator API](#ats-translator-api)
+    - [Job Import Pipeline](#job-import-pipeline)
+    - [Getro Job Import Workflow](#getro-job-import-workflow)
+    - [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline)
+  - [Domain 2 · Platform architecture](#domain-2--platform-architecture)
+    - [Incluzion Platform Map](#incluzion-platform-map)
+    - [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot)
+    - [SpaceDownloadr](#spacedownloadr)
+  - [Domain 3 · Product specification](#domain-3--product-specification)
+    - [Split Placement Network](#split-placement-network)
+  - [Domain 4 · Revenue architecture](#domain-4--revenue-architecture)
+    - [Segmented GTM Funnel](#segmented-gtm-funnel)
+  - [Domain 5 · Lifecycle automation](#domain-5--lifecycle-automation)
+    - [Speed-to-Lead Automation](#speed-to-lead-automation)
+  - [Domain 6 · Operating model](#domain-6--operating-model)
+    - [Incluzion Operating Model](#incluzion-operating-model)
+- [Pay Cell Systems Inc.: prepaid wireless payments](#pay-cell-systems-inc-prepaid-wireless-payments)
+  - [Domain A · Multi-party platform & revenue architecture](#domain-a--multi-party-platform--revenue-architecture)
+    - [Cell Pay Distribution Platform](#cell-pay-distribution-platform)
+  - [Domain B · Payment channels](#domain-b--payment-channels)
+    - [Pay-by-Phone IVR](#pay-by-phone-ivr)
+    - [Self-Service Payment Kiosk](#self-service-payment-kiosk)
+    - [Fulfillment & Card Authentication](#fulfillment--card-authentication)
+  - [Domain C · Early product design](#domain-c--early-product-design)
+    - [Dealer Portal Roadmap](#dealer-portal-roadmap)
+    - [Feature Marketplace Sketch](#feature-marketplace-sketch)
+- [Held back from the portfolio](#held-back-from-the-portfolio)
 
 ## Pattern coverage
 
@@ -17,34 +67,187 @@ Which architecture patterns each diagram shows. A filled dot means the pattern i
 | Diagram | Payment processing | Schema normalization | API / webhook integration | Idempotent import & dedupe | Multi-tenant / white label | Event-driven automation | Marketplace roles & UX | Monetization model |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Financial education company · Sept 2025 to present** | | | | | | | | |
-| HubSpot Revenue Data Model | ○ | ● | ○ | ● |  |  |  | ○ |
-| Stripe Revenue Mirror & Routing | ● | ○ | ● | ● |  | ● |  | ● |
-| Conversion Attribution Pipeline | ○ | ○ | ● | ● |  | ● |  |  |
-| Free Class Engine |  |  | ○ |  | ● | ● |  | ○ |
-| Member Lifecycle & Retention | ● |  | ● | ○ |  | ● |  | ○ |
-| Sales Routing & Conversations |  |  | ● |  |  | ● |  |  |
-| Conversational AI & Knowledge |  | ○ | ● |  |  | ● |  |  |
-| Email Infrastructure |  |  | ○ |  | ● | ○ |  |  |
-| CRM Consolidation & Migration |  | ● | ● | ● |  | ○ |  |  |
-| Salesforce Referral-to-Delivery |  | ○ | ● |  |  | ● | ○ |  |
+| [HubSpot Revenue Data Model](#hubspot-revenue-data-model) | ○ | ● | ○ | ● |  |  |  | ○ |
+| [Stripe Revenue Mirror & Routing](#stripe-revenue-mirror--payment-routing) | ● | ○ | ● | ● |  | ● |  | ● |
+| [Conversion Attribution Pipeline](#conversion-attribution-pipeline) | ○ | ○ | ● | ● |  | ● |  |  |
+| [Free Class Engine](#free-class-engine) |  |  | ○ |  | ● | ● |  | ○ |
+| [Member Lifecycle & Retention](#member-lifecycle--retention) | ● |  | ● | ○ |  | ● |  | ○ |
+| [Sales Routing & Conversations](#sales-routing--conversations) |  |  | ● |  |  | ● |  |  |
+| [Conversational AI & Knowledge](#conversational-ai--knowledge-pipeline) |  | ○ | ● |  |  | ● |  |  |
+| [Email Infrastructure](#email-infrastructure-re-architecture) |  |  | ○ |  | ○ | ○ |  |  |
+| [CRM Consolidation & Migration](#crm-consolidation--platform-migration) |  | ● | ● | ● |  |  |  |  |
+| [Salesforce Referral-to-Delivery](#salesforce-referral-to-delivery) |  | ○ | ● |  |  | ● | ○ |  |
 | **Incluzion and client work · c. 2019–2022** | | | | | | | | |
-| ATS Translator API |  | ● | ● |  |  |  |  |  |
-| Job Import Pipeline |  | ○ | ● | ● | ● |  |  |  |
-| Remote-Jobs Signal Pipeline |  | ○ | ● | ● |  | ● |  |  |
-| Incluzion Platform Map |  |  | ● | ○ |  | ● | ○ | ○ |
-| Twitter Spaces Discovery Bot |  |  | ● |  |  | ● |  |  |
-| SpaceDownloadr | ○ |  | ● | ○ |  | ● |  | ● |
-| Split Placement Network |  |  |  |  |  |  | ● | ○ |
-| Segmented GTM Funnel |  |  |  |  | ● |  |  | ● |
-| Speed-to-Lead Automation |  |  | ○ |  |  | ● |  |  |
-| Incluzion Operating Model |  |  | ○ |  |  |  | ○ |  |
+| [ATS Translator API](#ats-translator-api) |  | ● | ● |  |  |  |  |  |
+| [Job Import Pipeline](#job-import-pipeline) |  | ○ | ● | ● | ● |  |  |  |
+| [Getro Job Import Workflow](#getro-job-import-workflow) |  | ○ | ● | ● |  |  |  |  |
+| [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline) |  | ○ | ● | ● |  | ● |  |  |
+| [Incluzion Platform Map](#incluzion-platform-map) |  |  | ● | ○ |  | ● | ○ | ○ |
+| [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot) |  |  | ● |  |  | ● |  |  |
+| [SpaceDownloadr](#spacedownloadr) | ○ |  | ● | ○ |  | ● |  | ● |
+| [Split Placement Network](#split-placement-network) |  |  |  |  |  |  | ● | ○ |
+| [Segmented GTM Funnel](#segmented-gtm-funnel) |  |  |  |  | ● |  |  | ● |
+| [Speed-to-Lead Automation](#speed-to-lead-automation) |  |  | ○ |  |  | ● |  |  |
+| [Incluzion Operating Model](#incluzion-operating-model) |  |  | ○ |  |  |  | ○ |  |
 | **Pay Cell Systems Inc. · c. 2011–2014** | | | | | | | | |
-| Cell Pay Distribution Platform | ● |  | ● |  | ● |  | ○ | ● |
-| Pay-by-Phone IVR | ● | ○ | ● |  | ● | ● |  | ○ |
-| Self-Service Payment Kiosk | ● |  | ● |  |  | ● |  | ○ |
-| Fulfillment & Card Authentication | ● |  | ● |  |  | ● |  |  |
-| Dealer Portal Roadmap | ○ |  | ○ |  | ○ |  | ○ | ● |
-| Feature Marketplace Sketch | ○ |  | ○ |  |  | ● | ● |  |
+| [Cell Pay Distribution Platform](#cell-pay-distribution-platform) | ● |  | ● |  | ● |  | ○ | ● |
+| [Pay-by-Phone IVR](#pay-by-phone-ivr) | ● | ○ | ● |  | ● | ● |  | ○ |
+| [Self-Service Payment Kiosk](#self-service-payment-kiosk) | ● |  | ● |  |  | ● |  | ○ |
+| [Fulfillment & Card Authentication](#fulfillment--card-authentication) | ● |  | ● |  |  | ● |  |  |
+| [Dealer Portal Roadmap](#dealer-portal-roadmap) | ○ |  | ○ |  | ○ |  | ○ | ● |
+| [Feature Marketplace Sketch](#feature-marketplace-sketch) | ○ |  | ○ |  |  | ● | ● |  |
+
+### Pattern references
+
+What each diagram contributes to a pattern. A filled dot is a core example; a ring is a supporting one. Open a pattern to see its examples.
+
+<details>
+<summary><b>Payment processing</b> (6 core, 5 supporting)</summary>
+
+- ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Every Stripe payment, test charge and \$0 checkout becomes a CRM record
+- ● [Member Lifecycle & Retention](#member-lifecycle--retention): Failed-payment recovery by decline reason, with the member's own invoice link
+- ● [Cell Pay Distribution Platform](#cell-pay-distribution-platform): Card payments settle to the merchant of record, separate from airtime
+- ● [Pay-by-Phone IVR](#pay-by-phone-ivr): Card payment by phone through Authorize.net
+- ● [Self-Service Payment Kiosk](#self-service-payment-kiosk): Card swipe and cash payments at an unattended screen
+- ● [Fulfillment & Card Authentication](#fulfillment--card-authentication): 3-D Secure check before the back-end payment call
+- ○ [HubSpot Revenue Data Model](#hubspot-revenue-data-model): Stripe payment and subscription mirrors as CRM objects
+- ○ [Conversion Attribution Pipeline](#conversion-attribution-pipeline): Stripe Payment Links carry the campaign through checkout
+- ○ [SpaceDownloadr](#spacedownloadr): Single purchases and passes through Easy Digital Downloads and PayPal
+- ○ [Dealer Portal Roadmap](#dealer-portal-roadmap): Point-of-sale system for activations and airtime, scoped
+- ○ [Feature Marketplace Sketch](#feature-marketplace-sketch): Buyer payment held in escrow until the work is complete
+
+</details>
+
+<details>
+<summary><b>Schema normalization</b> (3 core, 8 supporting)</summary>
+
+- ● [HubSpot Revenue Data Model](#hubspot-revenue-data-model): Nine custom objects and one class_session join key
+- ● [CRM Consolidation & Platform Migration](#crm-consolidation--platform-migration): Three contact databases mapped into one, tag by tag
+- ● [ATS Translator API](#ats-translator-api): Seven job formats mapped to one canonical job
+- ○ [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): One payment object adds product, revenue type and session fields
+- ○ [Conversion Attribution Pipeline](#conversion-attribution-pipeline): One set of campaign fields, hashed correctly for Meta and Google
+- ○ [Conversational AI & Knowledge Pipeline](#conversational-ai--knowledge-pipeline): Calls and videos cleaned into one knowledge-base format
+- ○ [Salesforce Referral-to-Delivery](#salesforce-referral-to-delivery): Prospects, clients, partners and competitors as account record types
+- ○ [Job Import Pipeline](#job-import-pipeline): One job record shape with owner, company and source flags
+- ○ [Getro Job Import Workflow](#getro-job-import-workflow): Board data parsed into single jobs with one shape
+- ○ [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline): Search results reshaped to a fixed set of fields
+- ○ [Pay-by-Phone IVR](#pay-by-phone-ivr): One call-detail record per call
+
+</details>
+
+<details>
+<summary><b>API / webhook integration</b> (18 core, 7 supporting)</summary>
+
+- ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Stripe webhooks post straight into HubSpot workflows
+- ● [Conversion Attribution Pipeline](#conversion-attribution-pipeline): Server-side events to the Meta and Google Ads APIs
+- ● [Member Lifecycle & Retention](#member-lifecycle--retention): One router for Mighty Networks webhooks, plus Stripe events
+- ● [Sales Routing & Conversations](#sales-routing--conversations): AI agent books through HubSpot; two-way DM sync
+- ● [Conversational AI & Knowledge Pipeline](#conversational-ai--knowledge-pipeline): Transcription APIs, and Claude connected by MCP and Graph API
+- ● [CRM Consolidation & Platform Migration](#crm-consolidation--platform-migration): Resumable script for an API with no bulk delete
+- ● [Salesforce Referral-to-Delivery](#salesforce-referral-to-delivery): Web-to-Lead referral form
+- ● [ATS Translator API](#ats-translator-api): One adapter per applicant tracking system
+- ● [Job Import Pipeline](#job-import-pipeline): Getro and JobSpikr integrations into WordPress
+- ● [Getro Job Import Workflow](#getro-job-import-workflow): Fetch, classify and POST each job to the site endpoint
+- ● [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline): Twitter, Nimble, MonkeyLearn and Amazon Comprehend
+- ● [Incluzion Platform Map](#incluzion-platform-map): Extension to CRM to job API, with the URL written back
+- ● [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot): Twitter Spaces lookups, webhook-chained workflows and MySQL
+- ● [SpaceDownloadr](#spacedownloadr): Twitter lookups and a downloader endpoint
+- ● [Cell Pay Distribution Platform](#cell-pay-distribution-platform): Gateway and airtime API credentials supplied per partner
+- ● [Pay-by-Phone IVR](#pay-by-phone-ivr): Airtime bought by XML request to the distributor
+- ● [Self-Service Payment Kiosk](#self-service-payment-kiosk): Authorize.net, airtime and SMS services shared with the IVR
+- ● [Fulfillment & Card Authentication](#fulfillment--card-authentication): Payment gateway service and card-authentication lookup
+- ○ [HubSpot Revenue Data Model](#hubspot-revenue-data-model): Cross-platform IDs so each system finds the same person
+- ○ [Free Class Engine](#free-class-engine): SlickText campaigns and lists created by API
+- ○ [Email Infrastructure Re-architecture](#email-infrastructure-re-architecture): Mailgun delivery webhooks rebuilt into the CRM
+- ○ [Speed-to-Lead Automation](#speed-to-lead-automation): SMS, email and booking steps in one workflow
+- ○ [Incluzion Operating Model](#incluzion-operating-model): Fiverr profile import feeds a profile and post creation API
+- ○ [Dealer Portal Roadmap](#dealer-portal-roadmap): Number and PIN validators sold in bulk, scoped
+- ○ [Feature Marketplace Sketch](#feature-marketplace-sketch): Twitter messages and Dropbox delivery
+
+</details>
+
+<details>
+<summary><b>Idempotent import &amp; dedupe</b> (7 core, 3 supporting)</summary>
+
+- ● [HubSpot Revenue Data Model](#hubspot-revenue-data-model): One join key and cross-platform IDs tie records to one person and class
+- ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Unique test key, so retried events update instead of duplicating
+- ● [Conversion Attribution Pipeline](#conversion-attribution-pipeline): One event per settled payment, one per lead
+- ● [CRM Consolidation & Platform Migration](#crm-consolidation--platform-migration): Three lists deduplicated to 520K+ contacts
+- ● [Job Import Pipeline](#job-import-pipeline): Company name plus Getro ID as the match key
+- ● [Getro Job Import Workflow](#getro-job-import-workflow): The endpoint refuses a job it already holds
+- ● [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline): Sheet and CRM lookups drop repeats before classification
+- ○ [Member Lifecycle & Retention](#member-lifecycle--retention): Only changed dates are pushed, using an hourly diff hash
+- ○ [Incluzion Platform Map](#incluzion-platform-map): Contact ID and status logged for every import
+- ○ [SpaceDownloadr](#spacedownloadr): MySQL check for an existing Space ID
+
+</details>
+
+<details>
+<summary><b>Multi-tenant / white label</b> (5 core, 2 supporting)</summary>
+
+- ● [Free Class Engine](#free-class-engine): One configuration record per class, across five subdomains
+- ● [Job Import Pipeline](#job-import-pipeline): White-label board per customer
+- ● [Segmented GTM Funnel](#segmented-gtm-funnel): White-label board packaged by segment
+- ● [Cell Pay Distribution Platform](#cell-pay-distribution-platform): Branded sign-up, domain, hotline and admin panel per distributor and retailer
+- ● [Pay-by-Phone IVR](#pay-by-phone-ivr): Fees, credentials and support number set per company
+- ○ [Email Infrastructure Re-architecture](#email-infrastructure-re-architecture): Separate sending subdomains keep marketing away from corporate mail
+- ○ [Dealer Portal Roadmap](#dealer-portal-roadmap): White-label options for IVR and call center
+
+</details>
+
+<details>
+<summary><b>Event-driven automation</b> (16 core, 1 supporting)</summary>
+
+- ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): A master router sends buyers to the right fulfillment workflow
+- ● [Conversion Attribution Pipeline](#conversion-attribution-pipeline): A settled payment or lead triggers the ad-platform event
+- ● [Free Class Engine](#free-class-engine): Registration, attendance and replay each start their own nurture
+- ● [Member Lifecycle & Retention](#member-lifecycle--retention): Joins, cancellations and failed charges each start a sequence
+- ● [Sales Routing & Conversations](#sales-routing--conversations): Booking triggers lead classification and message cadence
+- ● [Conversational AI & Knowledge Pipeline](#conversational-ai--knowledge-pipeline): Agent answers inbound messages and goes quiet when a rep replies
+- ● [Salesforce Referral-to-Delivery](#salesforce-referral-to-delivery): Closed Won triggers a Flow that creates the project
+- ● [Remote-Jobs Signal Pipeline](#remote-jobs-signal-pipeline): Scheduled searches start each run, with an overlap guard
+- ● [Incluzion Platform Map](#incluzion-platform-map): A captured post starts the listing, write-back and reply
+- ● [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot): Eight workflows start each other by webhook
+- ● [SpaceDownloadr](#spacedownloadr): A tagged tweet starts the download request
+- ● [Speed-to-Lead Automation](#speed-to-lead-automation): Opt-in, booking and confirmation each start a branch
+- ● [Pay-by-Phone IVR](#pay-by-phone-ivr): A hangup after choosing an amount triggers a recovery text
+- ● [Self-Service Payment Kiosk](#self-service-payment-kiosk): Card-reader events and timeouts drive the screen
+- ● [Fulfillment & Card Authentication](#fulfillment--card-authentication): Each call outcome sends its own email
+- ● [Feature Marketplace Sketch](#feature-marketplace-sketch): Sign-ups and deliveries announced by tweet
+- ○ [Email Infrastructure Re-architecture](#email-infrastructure-re-architecture): Delivery webhooks update the CRM
+
+</details>
+
+<details>
+<summary><b>Marketplace roles &amp; UX</b> (2 core, 5 supporting)</summary>
+
+- ● [Split Placement Network](#split-placement-network): Two recruiter roles see different views of one job
+- ● [Feature Marketplace Sketch](#feature-marketplace-sketch): Separate buyer and seller sign-ups
+- ○ [Salesforce Referral-to-Delivery](#salesforce-referral-to-delivery): Referring partners captured as their own account type
+- ○ [Incluzion Platform Map](#incluzion-platform-map): Freelance RFPs with hours tracking
+- ○ [Incluzion Operating Model](#incluzion-operating-model): Who owns each product surface
+- ○ [Cell Pay Distribution Platform](#cell-pay-distribution-platform): Distributor, retailer and subscriber each have a flow
+- ○ [Dealer Portal Roadmap](#dealer-portal-roadmap): Supplier directory for dealers
+
+</details>
+
+<details>
+<summary><b>Monetization model</b> (5 core, 7 supporting)</summary>
+
+- ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Revenue type and product on every payment
+- ● [SpaceDownloadr](#spacedownloadr): \$5 single download or monthly passes
+- ● [Segmented GTM Funnel](#segmented-gtm-funnel): Free, paid and subscription tiers by segment
+- ● [Cell Pay Distribution Platform](#cell-pay-distribution-platform): Convenience fee, monthly fee and partner margin
+- ● [Dealer Portal Roadmap](#dealer-portal-roadmap): Unit prices and monthly fees worked out per service
+- ○ [HubSpot Revenue Data Model](#hubspot-revenue-data-model): Cost per lead and revenue per class roll up
+- ○ [Free Class Engine](#free-class-engine): Each lifecycle path ends in the offer
+- ○ [Member Lifecycle & Retention](#member-lifecycle--retention): Cancellation saves and failed-payment recovery protect revenue
+- ○ [Incluzion Platform Map](#incluzion-platform-map): Paid and nonprofit posts, coupons and affiliate tracking
+- ○ [Split Placement Network](#split-placement-network): Two recruiters split the placement fee
+- ○ [Pay-by-Phone IVR](#pay-by-phone-ivr): Processing fee set per company, with promo codes
+- ○ [Self-Service Payment Kiosk](#self-service-payment-kiosk): Processing-fee consent, plus phone and SIM sales
+
+</details>
 
 ## Revenue systems for a financial education company
 
@@ -481,7 +684,7 @@ flowchart LR
 
 <sub>2019 to 2022 · CEO / Founder, then CTO</sub>
 
-A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the three 2021 to 2022 n8n systems are redrawn from screen recordings.
+A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the four 2021 to 2022 n8n systems are redrawn from screen recordings.
 
 ### Domain 1 · Data integration
 
@@ -500,6 +703,7 @@ Every ATS exposes jobs in a different shape. Greenhouse nests location under `of
 - One adapter per source (Greenhouse, Lever, Workable, Recruitee, RecruiterBox, SmartRecruiters, JazzHR / Applytojob).
 - A single translator maps source fields to a canonical model: `location → title → content → companyname`.
 - The job form consumes only the canonical model, so adding an eighth ATS touches one adapter and nothing downstream.
+- Shipped: a February 2022 screen recording of the live Post a Job page shows single-job import buttons for the same seven systems.
 
 **Patterns:** Adapter pattern · Canonical data model · REST · JSON mapping
 
@@ -573,6 +777,74 @@ flowchart TD
 <table>
 <tr><td align="center" valign="top"><a href="pc/incluzion-amplification.jpg"><img src="pc/incluzion-amplification.jpg" alt="Aggregation and amplification slide: portfolio companies flow into Incluzion and out to DEI channels" width="180"></a><br><sub>Aggregation &amp; amplification</sub></td><td align="center" valign="top"><a href="pc/incluzion-three-steps.jpg"><img src="pc/incluzion-three-steps.jpg" alt="Three-step slide: define network, auto-sync daily, amplify" width="180"></a><br><sub>Define, sync daily, amplify</sub></td></tr>
 </table>
+
+#### Getro Job Import Workflow
+
+*An n8n test build of the job import: it reads a list of hosted job boards, breaks each into single jobs, filters and classifies them, and posts them to the staging job board.*
+
+<sub>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow</sub>
+
+**Problem**
+
+The import design needed to run across many Getro-hosted boards. Each board holds many jobs, only some of them belong on a remote-jobs site, and running the import again can't create the same job twice.
+
+**Design**
+
+- **Two loops:** an outer loop takes one board at a time and an inner loop takes one job at a time. An "items left" check decides whether to take the next job or the next board.
+- **Pacing:** wait steps sit after the fetch and after the parse, so boards aren't requested back to back.
+- **Filter before paid calls:** jobs pass two checks before the text classifier sees them.
+- **Classify:** Google Cloud Natural Language labels the job text.
+- **Load:** an HTTP POST sends the job to the staging site's import endpoint.
+- **Duplicates:** the endpoint answers "already exists" for a job it holds, so the target decides, not the workflow.
+- **Log:** title, apply link, the endpoint's response and the request go to a sheet, so each job can be traced.
+
+**What the data showed**
+
+| Measure | Value |
+| --- | --- |
+| Board entries loaded for the recorded run | 258 |
+| Entries started when the recording ended | 23 |
+| Single jobs parsed from them | 1,672 |
+| Jobs that passed the filters | 111 (6.6%) |
+| Of those: classified, sent to the endpoint and logged | 111 of 111 |
+| Rows in the surviving log sheet | 3,124, covering 1,487 distinct links |
+| Log rows answered "already exists" | 1,128 |
+| Log rows with no response | 1,996 |
+
+Filtering first meant 111 classifier calls instead of 1,672.
+
+**What I'd change**
+
+- Log rejected jobs with the reason, so the 93% that dropped out can be checked.
+- Save a checkpoint per board, so a stopped run continues from where it ended.
+- Make a blank response an error. 1,996 log rows have none, so the sheet alone can't show whether those jobs were created.
+- Use a database and a queue instead of a sheet and nested loops.
+
+**Patterns:** Batch ETL · Nested loops · Filter before paid calls · Target-side dedupe · Request logging · Staging first
+
+> "I put the cheap checks in front of the classifier. Out of 1,672 jobs, 111 reached it, and each one was sent to the import endpoint and logged."
+
+![Getro job import diagram](diagrams/27-getro-job-import.svg)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```text
+flowchart TD
+  I[List of job boards] --> O[Outer loop<br/>one board at a time]
+  O --> F[Fetch data, then wait]
+  F --> P[Parse into single jobs, then wait]
+  P --> N[Inner loop<br/>one job at a time]
+  N --> K{Passes filters?}
+  K -- Yes --> G[Google Cloud Natural Language<br/>classify text]
+  G --> H[POST to staging job import endpoint]
+  H --> L[Log title, link and response] --> N
+  K -- No --> E{Jobs left in this board?}
+  E -- Yes --> N
+  E -- No --> O
+```
+
+</details>
 
 #### Remote-Jobs Signal Pipeline
 

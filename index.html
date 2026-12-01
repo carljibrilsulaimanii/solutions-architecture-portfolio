@@ -1,6 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Systems and integration architecture portfolio of C. Jibril Sulaiman II, 2011 to 2026.">
-<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0;font:14px system-ui,sans-serif}</style></head><body>
+<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0;font:14px system-ui,sans-serif}  .matrix a, .pr a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .pr-h { margin: 28px 0 4px; }
+  .pr details { border-top: 1px solid rgba(128,128,128,.3); padding: 10px 0; }
+  .pr summary { cursor: pointer; font-weight: 600; }
+  .pr summary span { font-weight: 400; opacity: .7; }
+  .pr ul { list-style: none; margin: 10px 0 4px; padding: 0; }
+  .pr li { margin: 5px 0; }
+</style></head><body>
 <title>Solutions Architecture Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -94,8 +101,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
   <h1>C. Jibril Sulaiman II<br>Systems &amp; Integration Architecture</h1>
   <p>Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification, a Twitter Spaces discovery bot and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.</p>
   <div class="meta">
-    <span><b>26</b> systems documented</span>
-    <span><b>33</b> original diagrams</span>
+    <span><b>27</b> systems documented</span>
+    <span><b>34</b> original diagrams</span>
     <span><b>AWS</b> Certified Solutions Architect, Associate</span>
   </div>
 </header>
@@ -110,36 +117,157 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
     </tr></thead>
     <tbody>
       <tr class="era"><td colspan="9">Financial education company · Sept 2025 to present</td></tr>
-      <tr><td>HubSpot Revenue Data Model</td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td><span class="dot half"></span></td></tr>
-      <tr><td>Stripe Revenue Mirror &amp; Routing</td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
-      <tr><td>Conversion Attribution Pipeline</td><td><span class="dot half"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-      <tr><td>Free Class Engine</td><td></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
-      <tr><td>Member Lifecycle &amp; Retention</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
-      <tr><td>Sales Routing &amp; Conversations</td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-      <tr><td>Conversational AI &amp; Knowledge</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-      <tr><td>Email Infrastructure</td><td></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td></td></tr>
-      <tr><td>CRM Consolidation &amp; Migration</td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td><td></td><td></td></tr>
-      <tr><td>Salesforce Referral-to-Delivery</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td></tr>
+      <tr><td><a href="#hubspot-model">HubSpot Revenue Data Model</a></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#stripe-mirror">Stripe Revenue Mirror &amp; Routing</a></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
+      <tr><td><a href="#attribution">Conversion Attribution Pipeline</a></td><td><span class="dot half"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#free-class">Free Class Engine</a></td><td></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#member-lifecycle">Member Lifecycle &amp; Retention</a></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#sales-routing">Sales Routing &amp; Conversations</a></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#ai-knowledge">Conversational AI &amp; Knowledge</a></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#email-infra">Email Infrastructure</a></td><td></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td><span class="dot half"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#crm-consolidation">CRM Consolidation &amp; Migration</a></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><a href="#salesforce">Salesforce Referral-to-Delivery</a></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td></tr>
       <tr class="era"><td colspan="9">Incluzion and client work · c. 2019–2022</td></tr>
-      <tr><td>ATS Translator API</td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>Job Import Pipeline</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
-      <tr><td>Remote-Jobs Signal Pipeline</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-      <tr><td>Incluzion Platform Map</td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot half"></span></td></tr>
-      <tr><td>Twitter Spaces Discovery Bot</td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-      <tr><td>SpaceDownloadr</td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
-      <tr><td>Split Placement Network</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td></tr>
-      <tr><td>Segmented GTM Funnel</td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td></tr>
-      <tr><td>Speed-to-Lead Automation</td><td></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-      <tr><td>Incluzion Operating Model</td><td></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td></td><td><span class="dot half"></span></td><td></td></tr>
+      <tr><td><a href="#translator">ATS Translator API</a></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><a href="#import">Job Import Pipeline</a></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
+      <tr><td><a href="#getro-import">Getro Job Import Workflow</a></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><a href="#remote-jobs">Remote-Jobs Signal Pipeline</a></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#platform">Incluzion Platform Map</a></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#spaces-discovery">Twitter Spaces Discovery Bot</a></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#spacedownloadr">SpaceDownloadr</a></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
+      <tr><td><a href="#split">Split Placement Network</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#gtm">Segmented GTM Funnel</a></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td></tr>
+      <tr><td><a href="#lead">Speed-to-Lead Automation</a></td><td></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#roles">Incluzion Operating Model</a></td><td></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td></td><td><span class="dot half"></span></td><td></td></tr>
       <tr class="era"><td colspan="9">Pay Cell Systems Inc. · c. 2011–2014</td></tr>
-      <tr><td>Cell Pay Distribution Platform</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td></tr>
-      <tr><td>Pay-by-Phone IVR</td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
-      <tr><td>Self-Service Payment Kiosk</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
-      <tr><td>Fulfillment &amp; Card Authentication</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
-      <tr><td>Dealer Portal Roadmap</td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td></tr>
-      <tr><td>Feature Marketplace Sketch</td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td></tr>
+      <tr><td><a href="#cellpay">Cell Pay Distribution Platform</a></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td></tr>
+      <tr><td><a href="#ivr">Pay-by-Phone IVR</a></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#kiosk">Self-Service Payment Kiosk</a></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot half"></span></td></tr>
+      <tr><td><a href="#fulfill">Fulfillment &amp; Card Authentication</a></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
+      <tr><td><a href="#roadmap">Dealer Portal Roadmap</a></td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td></tr>
+      <tr><td><a href="#features">Feature Marketplace Sketch</a></td><td><span class="dot half"></span></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td></tr>
       </tbody>
   </table>
+  </div>
+  <h3 class="pr-h">Pattern references</h3>
+  <p class="intro">What each diagram contributes to a pattern. A filled dot is a core example; a ring is a supporting one.</p>
+  <div class="pr">
+    <details><summary>Payment processing <span>6 core, 5 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Every Stripe payment, test charge and $0 checkout becomes a CRM record</li>
+      <li><span class="dot"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: Failed-payment recovery by decline reason, with the member's own invoice link</li>
+      <li><span class="dot"></span> <a href="#cellpay">Cell Pay Distribution Platform</a>: Card payments settle to the merchant of record, separate from airtime</li>
+      <li><span class="dot"></span> <a href="#ivr">Pay-by-Phone IVR</a>: Card payment by phone through Authorize.net</li>
+      <li><span class="dot"></span> <a href="#kiosk">Self-Service Payment Kiosk</a>: Card swipe and cash payments at an unattended screen</li>
+      <li><span class="dot"></span> <a href="#fulfill">Fulfillment &amp; Card Authentication</a>: 3-D Secure check before the back-end payment call</li>
+      <li><span class="dot half"></span> <a href="#hubspot-model">HubSpot Revenue Data Model</a>: Stripe payment and subscription mirrors as CRM objects</li>
+      <li><span class="dot half"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: Stripe Payment Links carry the campaign through checkout</li>
+      <li><span class="dot half"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: Single purchases and passes through Easy Digital Downloads and PayPal</li>
+      <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: Point-of-sale system for activations and airtime, scoped</li>
+      <li><span class="dot half"></span> <a href="#features">Feature Marketplace Sketch</a>: Buyer payment held in escrow until the work is complete</li>
+    </ul></details>
+    <details><summary>Schema normalization <span>3 core, 8 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#hubspot-model">HubSpot Revenue Data Model</a>: Nine custom objects and one class_session join key</li>
+      <li><span class="dot"></span> <a href="#crm-consolidation">CRM Consolidation &amp; Platform Migration</a>: Three contact databases mapped into one, tag by tag</li>
+      <li><span class="dot"></span> <a href="#translator">ATS Translator API</a>: Seven job formats mapped to one canonical job</li>
+      <li><span class="dot half"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: One payment object adds product, revenue type and session fields</li>
+      <li><span class="dot half"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: One set of campaign fields, hashed correctly for Meta and Google</li>
+      <li><span class="dot half"></span> <a href="#ai-knowledge">Conversational AI &amp; Knowledge Pipeline</a>: Calls and videos cleaned into one knowledge-base format</li>
+      <li><span class="dot half"></span> <a href="#salesforce">Salesforce Referral-to-Delivery</a>: Prospects, clients, partners and competitors as account record types</li>
+      <li><span class="dot half"></span> <a href="#import">Job Import Pipeline</a>: One job record shape with owner, company and source flags</li>
+      <li><span class="dot half"></span> <a href="#getro-import">Getro Job Import Workflow</a>: Board data parsed into single jobs with one shape</li>
+      <li><span class="dot half"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Search results reshaped to a fixed set of fields</li>
+      <li><span class="dot half"></span> <a href="#ivr">Pay-by-Phone IVR</a>: One call-detail record per call</li>
+    </ul></details>
+    <details><summary>API / webhook integration <span>18 core, 7 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Stripe webhooks post straight into HubSpot workflows</li>
+      <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: Server-side events to the Meta and Google Ads APIs</li>
+      <li><span class="dot"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: One router for Mighty Networks webhooks, plus Stripe events</li>
+      <li><span class="dot"></span> <a href="#sales-routing">Sales Routing &amp; Conversations</a>: AI agent books through HubSpot; two-way DM sync</li>
+      <li><span class="dot"></span> <a href="#ai-knowledge">Conversational AI &amp; Knowledge Pipeline</a>: Transcription APIs, and Claude connected by MCP and Graph API</li>
+      <li><span class="dot"></span> <a href="#crm-consolidation">CRM Consolidation &amp; Platform Migration</a>: Resumable script for an API with no bulk delete</li>
+      <li><span class="dot"></span> <a href="#salesforce">Salesforce Referral-to-Delivery</a>: Web-to-Lead referral form</li>
+      <li><span class="dot"></span> <a href="#translator">ATS Translator API</a>: One adapter per applicant tracking system</li>
+      <li><span class="dot"></span> <a href="#import">Job Import Pipeline</a>: Getro and JobSpikr integrations into WordPress</li>
+      <li><span class="dot"></span> <a href="#getro-import">Getro Job Import Workflow</a>: Fetch, classify and POST each job to the site endpoint</li>
+      <li><span class="dot"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Twitter, Nimble, MonkeyLearn and Amazon Comprehend</li>
+      <li><span class="dot"></span> <a href="#platform">Incluzion Platform Map</a>: Extension to CRM to job API, with the URL written back</li>
+      <li><span class="dot"></span> <a href="#spaces-discovery">Twitter Spaces Discovery Bot</a>: Twitter Spaces lookups, webhook-chained workflows and MySQL</li>
+      <li><span class="dot"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: Twitter lookups and a downloader endpoint</li>
+      <li><span class="dot"></span> <a href="#cellpay">Cell Pay Distribution Platform</a>: Gateway and airtime API credentials supplied per partner</li>
+      <li><span class="dot"></span> <a href="#ivr">Pay-by-Phone IVR</a>: Airtime bought by XML request to the distributor</li>
+      <li><span class="dot"></span> <a href="#kiosk">Self-Service Payment Kiosk</a>: Authorize.net, airtime and SMS services shared with the IVR</li>
+      <li><span class="dot"></span> <a href="#fulfill">Fulfillment &amp; Card Authentication</a>: Payment gateway service and card-authentication lookup</li>
+      <li><span class="dot half"></span> <a href="#hubspot-model">HubSpot Revenue Data Model</a>: Cross-platform IDs so each system finds the same person</li>
+      <li><span class="dot half"></span> <a href="#free-class">Free Class Engine</a>: SlickText campaigns and lists created by API</li>
+      <li><span class="dot half"></span> <a href="#email-infra">Email Infrastructure Re-architecture</a>: Mailgun delivery webhooks rebuilt into the CRM</li>
+      <li><span class="dot half"></span> <a href="#lead">Speed-to-Lead Automation</a>: SMS, email and booking steps in one workflow</li>
+      <li><span class="dot half"></span> <a href="#roles">Incluzion Operating Model</a>: Fiverr profile import feeds a profile and post creation API</li>
+      <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: Number and PIN validators sold in bulk, scoped</li>
+      <li><span class="dot half"></span> <a href="#features">Feature Marketplace Sketch</a>: Twitter messages and Dropbox delivery</li>
+    </ul></details>
+    <details><summary>Idempotent import &amp; dedupe <span>7 core, 3 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#hubspot-model">HubSpot Revenue Data Model</a>: One join key and cross-platform IDs tie records to one person and class</li>
+      <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Unique test key, so retried events update instead of duplicating</li>
+      <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: One event per settled payment, one per lead</li>
+      <li><span class="dot"></span> <a href="#crm-consolidation">CRM Consolidation &amp; Platform Migration</a>: Three lists deduplicated to 520K+ contacts</li>
+      <li><span class="dot"></span> <a href="#import">Job Import Pipeline</a>: Company name plus Getro ID as the match key</li>
+      <li><span class="dot"></span> <a href="#getro-import">Getro Job Import Workflow</a>: The endpoint refuses a job it already holds</li>
+      <li><span class="dot"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Sheet and CRM lookups drop repeats before classification</li>
+      <li><span class="dot half"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: Only changed dates are pushed, using an hourly diff hash</li>
+      <li><span class="dot half"></span> <a href="#platform">Incluzion Platform Map</a>: Contact ID and status logged for every import</li>
+      <li><span class="dot half"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: MySQL check for an existing Space ID</li>
+    </ul></details>
+    <details><summary>Multi-tenant / white label <span>5 core, 2 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#free-class">Free Class Engine</a>: One configuration record per class, across five subdomains</li>
+      <li><span class="dot"></span> <a href="#import">Job Import Pipeline</a>: White-label board per customer</li>
+      <li><span class="dot"></span> <a href="#gtm">Segmented GTM Funnel</a>: White-label board packaged by segment</li>
+      <li><span class="dot"></span> <a href="#cellpay">Cell Pay Distribution Platform</a>: Branded sign-up, domain, hotline and admin panel per distributor and retailer</li>
+      <li><span class="dot"></span> <a href="#ivr">Pay-by-Phone IVR</a>: Fees, credentials and support number set per company</li>
+      <li><span class="dot half"></span> <a href="#email-infra">Email Infrastructure Re-architecture</a>: Separate sending subdomains keep marketing away from corporate mail</li>
+      <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: White-label options for IVR and call center</li>
+    </ul></details>
+    <details><summary>Event-driven automation <span>16 core, 1 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: A master router sends buyers to the right fulfillment workflow</li>
+      <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: A settled payment or lead triggers the ad-platform event</li>
+      <li><span class="dot"></span> <a href="#free-class">Free Class Engine</a>: Registration, attendance and replay each start their own nurture</li>
+      <li><span class="dot"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: Joins, cancellations and failed charges each start a sequence</li>
+      <li><span class="dot"></span> <a href="#sales-routing">Sales Routing &amp; Conversations</a>: Booking triggers lead classification and message cadence</li>
+      <li><span class="dot"></span> <a href="#ai-knowledge">Conversational AI &amp; Knowledge Pipeline</a>: Agent answers inbound messages and goes quiet when a rep replies</li>
+      <li><span class="dot"></span> <a href="#salesforce">Salesforce Referral-to-Delivery</a>: Closed Won triggers a Flow that creates the project</li>
+      <li><span class="dot"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Scheduled searches start each run, with an overlap guard</li>
+      <li><span class="dot"></span> <a href="#platform">Incluzion Platform Map</a>: A captured post starts the listing, write-back and reply</li>
+      <li><span class="dot"></span> <a href="#spaces-discovery">Twitter Spaces Discovery Bot</a>: Eight workflows start each other by webhook</li>
+      <li><span class="dot"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: A tagged tweet starts the download request</li>
+      <li><span class="dot"></span> <a href="#lead">Speed-to-Lead Automation</a>: Opt-in, booking and confirmation each start a branch</li>
+      <li><span class="dot"></span> <a href="#ivr">Pay-by-Phone IVR</a>: A hangup after choosing an amount triggers a recovery text</li>
+      <li><span class="dot"></span> <a href="#kiosk">Self-Service Payment Kiosk</a>: Card-reader events and timeouts drive the screen</li>
+      <li><span class="dot"></span> <a href="#fulfill">Fulfillment &amp; Card Authentication</a>: Each call outcome sends its own email</li>
+      <li><span class="dot"></span> <a href="#features">Feature Marketplace Sketch</a>: Sign-ups and deliveries announced by tweet</li>
+      <li><span class="dot half"></span> <a href="#email-infra">Email Infrastructure Re-architecture</a>: Delivery webhooks update the CRM</li>
+    </ul></details>
+    <details><summary>Marketplace roles &amp; UX <span>2 core, 5 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#split">Split Placement Network</a>: Two recruiter roles see different views of one job</li>
+      <li><span class="dot"></span> <a href="#features">Feature Marketplace Sketch</a>: Separate buyer and seller sign-ups</li>
+      <li><span class="dot half"></span> <a href="#salesforce">Salesforce Referral-to-Delivery</a>: Referring partners captured as their own account type</li>
+      <li><span class="dot half"></span> <a href="#platform">Incluzion Platform Map</a>: Freelance RFPs with hours tracking</li>
+      <li><span class="dot half"></span> <a href="#roles">Incluzion Operating Model</a>: Who owns each product surface</li>
+      <li><span class="dot half"></span> <a href="#cellpay">Cell Pay Distribution Platform</a>: Distributor, retailer and subscriber each have a flow</li>
+      <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: Supplier directory for dealers</li>
+    </ul></details>
+    <details><summary>Monetization model <span>5 core, 7 supporting</span></summary><ul>
+      <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Revenue type and product on every payment</li>
+      <li><span class="dot"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: $5 single download or monthly passes</li>
+      <li><span class="dot"></span> <a href="#gtm">Segmented GTM Funnel</a>: Free, paid and subscription tiers by segment</li>
+      <li><span class="dot"></span> <a href="#cellpay">Cell Pay Distribution Platform</a>: Convenience fee, monthly fee and partner margin</li>
+      <li><span class="dot"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: Unit prices and monthly fees worked out per service</li>
+      <li><span class="dot half"></span> <a href="#hubspot-model">HubSpot Revenue Data Model</a>: Cost per lead and revenue per class roll up</li>
+      <li><span class="dot half"></span> <a href="#free-class">Free Class Engine</a>: Each lifecycle path ends in the offer</li>
+      <li><span class="dot half"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: Cancellation saves and failed-payment recovery protect revenue</li>
+      <li><span class="dot half"></span> <a href="#platform">Incluzion Platform Map</a>: Paid and nonprofit posts, coupons and affiliate tracking</li>
+      <li><span class="dot half"></span> <a href="#split">Split Placement Network</a>: Two recruiters split the placement fee</li>
+      <li><span class="dot half"></span> <a href="#ivr">Pay-by-Phone IVR</a>: Processing fee set per company, with promo codes</li>
+      <li><span class="dot half"></span> <a href="#kiosk">Self-Service Payment Kiosk</a>: Processing-fee consent, plus phone and SIM sales</li>
+    </ul></details>
   </div>
 </section>
 
@@ -595,7 +723,7 @@ flowchart LR
   <div class="era-head">
     <span class="label">2019 to 2022 · CEO / Founder, then CTO</span>
     <h2>Incluzion (Spendwith Corp) and client systems</h2>
-    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the three 2021 to 2022 n8n systems are redrawn from screen recordings.</p>
+    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the four 2021 to 2022 n8n systems are redrawn from screen recordings.</p>
   </div>
 
   <!-- DOMAIN 1 -->
@@ -617,6 +745,7 @@ flowchart LR
             <li>One adapter per source (Greenhouse, Lever, Workable, Recruitee, RecruiterBox, SmartRecruiters, JazzHR / Applytojob).</li>
             <li>A single translator maps source fields to a canonical model: <span class="mono">location → title → content → companyname</span>.</li>
             <li>The job form consumes only the canonical model, so adding an eighth ATS touches one adapter and nothing downstream.</li>
+            <li>Shipped: a February 2022 screen recording of the live Post a Job page shows single-job import buttons for the same seven systems.</li>
           </ul>
           <div class="chips"><span class="chip">Adapter pattern</span><span class="chip">Canonical data model</span><span class="chip">REST</span><span class="chip">JSON mapping</span></div>
           <p class="talk">"I decoupled sources from the consumer with a canonical schema, which is the same move you make in an iPaaS or a CDP when you onboard a new connector."</p>
@@ -680,6 +809,67 @@ flowchart TD
             <a href="pc/incluzion-amplification.jpg" target="_blank" rel="noopener"><img src="pc/incluzion-amplification.jpg" alt="Aggregation and amplification slide: portfolio companies flow into Incluzion and out to DEI channels" loading="lazy" style="aspect-ratio:16/9">Aggregation &amp; amplification</a>
             <a href="pc/incluzion-three-steps.jpg" target="_blank" rel="noopener"><img src="pc/incluzion-three-steps.jpg" alt="Three-step slide: define network, auto-sync daily, amplify" loading="lazy" style="aspect-ratio:16/9">Define, sync daily, amplify</a>
           </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys" id="getro-import">
+      <div class="sys-head">
+        <h3>Getro Job Import Workflow</h3>
+        <p class="sub">An n8n test build of the job import: it reads a list of hosted job boards, breaks each into single jobs, filters and classifies them, and posts them to the staging job board.</p>
+        <div class="src"><span>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow</span></div>
+      </div>
+      <div class="sys-body">
+        <div>
+          <h4>Problem</h4>
+          <p>The import design needed to run across many Getro-hosted boards. Each board holds many jobs, only some of them belong on a remote-jobs site, and running the import again can't create the same job twice.</p>
+          <h4>Design</h4>
+          <ul>
+            <li><b>Two loops:</b> an outer loop takes one board at a time and an inner loop takes one job at a time. An "items left" check decides whether to take the next job or the next board.</li>
+            <li><b>Pacing:</b> wait steps sit after the fetch and after the parse, so boards aren't requested back to back.</li>
+            <li><b>Filter before paid calls:</b> jobs pass two checks before the text classifier sees them.</li>
+            <li><b>Classify:</b> Google Cloud Natural Language labels the job text.</li>
+            <li><b>Load:</b> an HTTP POST sends the job to the staging site's import endpoint.</li>
+            <li><b>Duplicates:</b> the endpoint answers "already exists" for a job it holds, so the target decides, not the workflow.</li>
+            <li><b>Log:</b> title, apply link, the endpoint's response and the request go to a sheet, so each job can be traced.</li>
+          </ul>
+          <h4>What the data showed</h4>
+          <ul>
+            <li>Board entries loaded for the recorded run: <b>258</b></li>
+            <li>Entries started when the recording ended: <b>23</b></li>
+            <li>Single jobs parsed from them: <b>1,672</b></li>
+            <li>Jobs that passed the filters: <b>111 (6.6%)</b></li>
+            <li>Of those: classified, sent to the endpoint and logged: <b>111 of 111</b></li>
+            <li>Rows in the surviving log sheet: <b>3,124, covering 1,487 distinct links</b></li>
+            <li>Log rows answered "already exists": <b>1,128</b></li>
+            <li>Log rows with no response: <b>1,996</b></li>
+          </ul>
+          <p>Filtering first meant 111 classifier calls instead of 1,672.</p>
+          <h4>What I'd change</h4>
+          <ul>
+            <li>Log rejected jobs with the reason, so the 93% that dropped out can be checked.</li>
+            <li>Save a checkpoint per board, so a stopped run continues from where it ended.</li>
+            <li>Make a blank response an error. 1,996 log rows have none, so the sheet alone can't show whether those jobs were created.</li>
+            <li>Use a database and a queue instead of a sheet and nested loops.</li>
+          </ul>
+          <div class="chips"><span class="chip">Batch ETL</span><span class="chip">Nested loops</span><span class="chip">Filter before paid calls</span><span class="chip">Target-side dedupe</span><span class="chip">Request logging</span><span class="chip">Staging first</span></div>
+          <p class="talk">"I put the cheap checks in front of the classifier. Out of 1,672 jobs, 111 reached it, and each one was sent to the import endpoint and logged."</p>
+        </div>
+        <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  I[List of job boards] --> O[Outer loop<br/>one board at a time]
+  O --> F[Fetch data, then wait]
+  F --> P[Parse into single jobs, then wait]
+  P --> N[Inner loop<br/>one job at a time]
+  N --> K{Passes filters?}
+  K -- Yes --> G[Google Cloud Natural Language<br/>classify text]
+  G --> H[POST to staging job import endpoint]
+  H --> L[Log title, link and response] --> N
+  K -- No --> E{Jobs left in this board?}
+  E -- Yes --> N
+  E -- No --> O
+</pre>
         </div>
       </div>
     </article>
