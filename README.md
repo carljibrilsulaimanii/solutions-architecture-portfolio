@@ -4,9 +4,9 @@
 
 <sub>Design archive, 2011 to 2026 · organized for solutions architecture roles</sub>
 
-Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform, and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.
+Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.
 
-**24** systems documented · **31** original diagrams · **AWS** Certified Solutions Architect, Associate
+**25** systems documented · **32** original diagrams · **AWS** Certified Solutions Architect, Associate
 
 **View the rendered page:** open [`index.html`](index.html), or the GitHub Pages site if enabled for this repo.
 
@@ -32,6 +32,7 @@ Which architecture patterns each diagram shows. A filled dot means the pattern i
 | Job Import Pipeline |  | ○ | ● | ● | ● |  |  |  |
 | Remote-Jobs Signal Pipeline |  | ○ | ● | ● |  | ● |  |  |
 | Incluzion Platform Map |  |  | ● | ○ |  | ● | ○ | ○ |
+| SpaceDownloadr | ○ |  | ● | ○ |  | ● |  | ● |
 | Split Placement Network |  |  |  |  |  |  | ● | ○ |
 | Segmented GTM Funnel |  |  |  |  | ● |  |  | ● |
 | Speed-to-Lead Automation |  |  | ○ |  |  | ● |  |  |
@@ -479,7 +480,7 @@ flowchart LR
 
 <sub>2019 to 2022 · CEO / Founder, then CTO</sub>
 
-A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Diagrams below are clean redraws of the original Lucid files; originals are linked on each record.
+A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the two 2021 to 2022 n8n systems are redrawn from screen recordings.
 
 ### Domain 1 · Data integration
 
@@ -687,6 +688,69 @@ sequenceDiagram
   B->>N: GET job URL
   B->>S: Reply with CTA + listing link
   P-->>P: Log status to tracking dashboard
+```
+
+</details>
+
+#### SpaceDownloadr
+
+*A Twitter bot and paid website that turned a recorded Twitter Space into an MP3 for its host, with a host-only rule, a preview and download passes.*
+
+<sub>Source: n8n and product screen recordings (Feb to Apr 2022), pricing sheet (Mar 2022); diagram redrawn from the recordings · Created the product and built the n8n workflows, with developer help on the site and downloader</sub>
+
+**Problem**
+
+Hosts wanted their Space audio for podcasts and YouTube. Twitter kept recordings for 30 days, and its own route was to request a data archive and convert a TS file. Hosts needed the audio without that work, and nobody else should be able to take it.
+
+**Design**
+
+- **Two ways in:** tag the bot on a tweet that contains the Space, or paste the Space link on the website.
+- **Permission rule:** through the bot, only the host or a co-host can request the file, and they must follow the bot.
+- **Filter before work:** the workflow checks that the tweet mentions the bot, wasn't already answered and contains a Space, then checks MySQL for an existing Space ID.
+- **Rate limits:** each Twitter lookup is followed by a too-many-requests check, with a second lookup path when the first is limited.
+- **Quoted tweets:** when the mention quotes another tweet, the workflow looks up the original to find the Space link.
+- **Download step:** n8n calls a downloader endpoint on the website, which returns a success flag and the MP3 link. A Space is a playlist of small audio chunks; one test had 1,103.
+- **Delivery:** the first version replied with the link. Later the bot sent it by direct message, to a page that plays 20% of the audio as a preview.
+- **Payment:** \$5 for one file, or monthly passes of 5, 10, 25 or 50 downloads (\$20, \$35, \$70 and \$100), using Easy Digital Downloads and PayPal on WordPress.
+- **Returning hosts:** Twitter sign-in opens a dashboard that lists their Spaces and past downloads.
+
+**What broke**
+
+- In testing, the first call to the downloader returned nothing and the second worked, so a request that waits for the file is fragile.
+- Some hosts' tweets never appeared in Twitter search, so the bot couldn't see their mentions. A backup method covered that.
+- The same tweet lookup returned full data alone and partial data inside the full workflow, which hid the Space link.
+- A customer on the five-download pass hit the limit with four different files, because repeat downloads counted. The shop plugin's suggested fix didn't work when tested.
+- Timeouts to the AWS Lightsail database stopped after retry on fail was turned on.
+
+**What I'd change**
+
+- Make the download an asynchronous job: queue it, return at once and notify when the file is ready.
+- Show chunk progress to the host, since chunk count is known before the download starts.
+- Count downloads by unique file in the app's own database instead of relying on the plugin's limit.
+- Put a unique key on Space ID so the database, not the workflow, prevents duplicates.
+
+**Patterns:** Event-driven bot · Permission by ownership · Rate-limit fallback · Duplicate check · HLS chunk download · Freemium preview · Usage passes
+
+> "Only the host or a co-host could request the audio, because it's their conversation. I built that rule into the bot, so owning the audio was the access check."
+
+![SpaceDownloadr diagram](diagrams/25-spacedownloadr.svg)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```text
+flowchart TD
+  M[Bot tagged on a tweet] --> V{Mentions bot, unanswered,<br/>contains a Space?}
+  V -- No --> X[Stop]
+  V -- Yes --> D[(MySQL: check for existing Space ID)]
+  D -- new --> L[Twitter lookup<br/>second path if rate limited]
+  L --> H{Host or co-host,<br/>follows the bot?}
+  H -- No --> X
+  H -- Yes --> E[Downloader endpoint<br/>audio chunks to MP3]
+  W[Link pasted on website] --> E
+  E --> P[Download page<br/>20% preview]
+  P --> C[Single purchase or monthly pass]
+  C --> F[MP3 and host dashboard]
 ```
 
 </details>

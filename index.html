@@ -92,10 +92,10 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
 <header class="mast">
   <span class="label">Design archive, 2011 to 2026 · organized for solutions architecture roles</span>
   <h1>C. Jibril Sulaiman II<br>Systems &amp; Integration Architecture</h1>
-  <p>Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform, and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.</p>
+  <p>Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.</p>
   <div class="meta">
-    <span><b>24</b> systems documented</span>
-    <span><b>31</b> original diagrams</span>
+    <span><b>25</b> systems documented</span>
+    <span><b>32</b> original diagrams</span>
     <span><b>AWS</b> Certified Solutions Architect, Associate</span>
   </div>
 </header>
@@ -125,6 +125,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <tr><td>Job Import Pipeline</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
       <tr><td>Remote-Jobs Signal Pipeline</td><td></td><td><span class="dot half"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td>Incluzion Platform Map</td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td><span class="dot half"></span></td></tr>
+      <tr><td>SpaceDownloadr</td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
       <tr><td>Split Placement Network</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td></tr>
       <tr><td>Segmented GTM Funnel</td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td></tr>
       <tr><td>Speed-to-Lead Automation</td><td></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
@@ -593,7 +594,7 @@ flowchart LR
   <div class="era-head">
     <span class="label">2019 to 2022 · CEO / Founder, then CTO</span>
     <h2>Incluzion (Spendwith Corp) and client systems</h2>
-    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Diagrams below are clean redraws of the original Lucid files; originals are linked on each record.</p>
+    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the two 2021 to 2022 n8n systems are redrawn from screen recordings.</p>
   </div>
 
   <!-- DOMAIN 1 -->
@@ -788,6 +789,65 @@ sequenceDiagram
   B->>N: GET job URL
   B->>S: Reply with CTA + listing link
   P-->>P: Log status to tracking dashboard
+</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys" id="spacedownloadr">
+      <div class="sys-head">
+        <h3>SpaceDownloadr</h3>
+        <p class="sub">A Twitter bot and paid website that turned a recorded Twitter Space into an MP3 for its host, with a host-only rule, a preview and download passes.</p>
+        <div class="src"><span>Source: n8n and product screen recordings (Feb to Apr 2022), pricing sheet (Mar 2022); diagram redrawn from the recordings · Created the product and built the n8n workflows, with developer help on the site and downloader</span></div>
+      </div>
+      <div class="sys-body">
+        <div>
+          <h4>Problem</h4>
+          <p>Hosts wanted their Space audio for podcasts and YouTube. Twitter kept recordings for 30 days, and its own route was to request a data archive and convert a TS file. Hosts needed the audio without that work, and nobody else should be able to take it.</p>
+          <h4>Design</h4>
+          <ul>
+            <li><b>Two ways in:</b> tag the bot on a tweet that contains the Space, or paste the Space link on the website.</li>
+            <li><b>Permission rule:</b> through the bot, only the host or a co-host can request the file, and they must follow the bot.</li>
+            <li><b>Filter before work:</b> the workflow checks that the tweet mentions the bot, wasn't already answered and contains a Space, then checks MySQL for an existing Space ID.</li>
+            <li><b>Rate limits:</b> each Twitter lookup is followed by a too-many-requests check, with a second lookup path when the first is limited.</li>
+            <li><b>Quoted tweets:</b> when the mention quotes another tweet, the workflow looks up the original to find the Space link.</li>
+            <li><b>Download step:</b> n8n calls a downloader endpoint on the website, which returns a success flag and the MP3 link. A Space is a playlist of small audio chunks; one test had 1,103.</li>
+            <li><b>Delivery:</b> the first version replied with the link. Later the bot sent it by direct message, to a page that plays 20% of the audio as a preview.</li>
+            <li><b>Payment:</b> $5 for one file, or monthly passes of 5, 10, 25 or 50 downloads ($20, $35, $70 and $100), using Easy Digital Downloads and PayPal on WordPress.</li>
+            <li><b>Returning hosts:</b> Twitter sign-in opens a dashboard that lists their Spaces and past downloads.</li>
+          </ul>
+          <h4>What broke</h4>
+          <ul>
+            <li>In testing, the first call to the downloader returned nothing and the second worked, so a request that waits for the file is fragile.</li>
+            <li>Some hosts' tweets never appeared in Twitter search, so the bot couldn't see their mentions. A backup method covered that.</li>
+            <li>The same tweet lookup returned full data alone and partial data inside the full workflow, which hid the Space link.</li>
+            <li>A customer on the five-download pass hit the limit with four different files, because repeat downloads counted. The shop plugin's suggested fix didn't work when tested.</li>
+            <li>Timeouts to the AWS Lightsail database stopped after retry on fail was turned on.</li>
+          </ul>
+          <h4>What I'd change</h4>
+          <ul>
+            <li>Make the download an asynchronous job: queue it, return at once and notify when the file is ready.</li>
+            <li>Show chunk progress to the host, since chunk count is known before the download starts.</li>
+            <li>Count downloads by unique file in the app's own database instead of relying on the plugin's limit.</li>
+            <li>Put a unique key on Space ID so the database, not the workflow, prevents duplicates.</li>
+          </ul>
+          <div class="chips"><span class="chip">Event-driven bot</span><span class="chip">Permission by ownership</span><span class="chip">Rate-limit fallback</span><span class="chip">Duplicate check</span><span class="chip">HLS chunk download</span><span class="chip">Freemium preview</span><span class="chip">Usage passes</span></div>
+          <p class="talk">"Only the host or a co-host could request the audio, because it's their conversation. I built that rule into the bot, so owning the audio was the access check."</p>
+        </div>
+        <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  M[Bot tagged on a tweet] --> V{Mentions bot, unanswered,<br/>contains a Space?}
+  V -- No --> X[Stop]
+  V -- Yes --> D[(MySQL: check for existing Space ID)]
+  D -- new --> L[Twitter lookup<br/>second path if rate limited]
+  L --> H{Host or co-host,<br/>follows the bot?}
+  H -- No --> X
+  H -- Yes --> E[Downloader endpoint<br/>audio chunks to MP3]
+  W[Link pasted on website] --> E
+  E --> P[Download page<br/>20% preview]
+  P --> C[Single purchase or monthly pass]
+  C --> F[MP3 and host dashboard]
 </pre>
         </div>
       </div>
