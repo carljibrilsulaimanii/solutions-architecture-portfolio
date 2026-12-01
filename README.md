@@ -792,7 +792,7 @@ flowchart TD
 
 *An n8n test build of the job import: it reads a list of hosted job boards, breaks each into single jobs, filters and classifies them, and posts them to the staging job board.*
 
-<sub>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow</sub>
+<sub>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow and the site's import endpoint</sub>
 
 **Problem**
 
@@ -980,7 +980,7 @@ sequenceDiagram
 
 *The AWS server and operating rules under the Incluzion automations: one self-hosted n8n instance that ran the jobs, Spaces, SpaceDownloadr and job import workflows.*
 
-<sub>Source: n8n community threads (Sept 2021 to Apr 2022), n8n screen recordings and execution IDs (Dec 2021 to Mar 2022); diagram drawn from them · Ran the server and built the workflows</sub>
+<sub>Source: n8n community threads (Sept 2021 to Apr 2022), n8n screen recordings and execution IDs (Dec 2021 to Mar 2022); diagram drawn from them · Set up and ran the Lightsail server and built the workflows</sub>
 
 **Problem**
 
@@ -1183,7 +1183,7 @@ A new community needs activity, and a job board needs people to know what was ad
 - **Tweets to community:** a schedule searches a Twitter topic, a function keeps new tweets, and they go through one at a time.
 - **Filter first:** a condition skips unwanted tweets before any classifier call, and wait steps pace the rest.
 - **Train as it runs:** each tweet that passes is sent to MonkeyLearn as training data, then classified.
-- **Publish:** matching tweets are posted to WordPress as activity in a community group. Staging copies of the POST step sit beside the live one.
+- **Publish:** matching tweets are posted to WordPress as activity in a community group. Staging copies of the POST step sit beside the live one. A December 26, 2021 execution list shows the flow still running by schedule.
 - **Jobs to LinkedIn:** a summary lists total remote jobs, startups, jobs added in 24 hours and a count per category, with a link to the board.
 
 **What the data showed**
