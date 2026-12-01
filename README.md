@@ -6,7 +6,7 @@
 
 Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification, a Twitter Spaces discovery bot and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.
 
-**28** systems documented · **35** original diagrams · **AWS** Certified Solutions Architect, Associate
+**29** systems documented · **36** original diagrams · **AWS** Certified Solutions Architect, Associate
 
 **View the rendered page:** open [`index.html`](index.html), or the GitHub Pages site if enabled for this repo.
 
@@ -41,6 +41,7 @@ Original architecture work across three companies and fifteen years: a financial
     - [Self-Hosted n8n Platform](#self-hosted-n8n-platform)
     - [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot)
     - [SpaceDownloadr](#spacedownloadr)
+    - [Community & Social Publishing](#community--social-publishing)
   - [Domain 3 · Product specification](#domain-3--product-specification)
     - [Split Placement Network](#split-placement-network)
   - [Domain 4 · Revenue architecture](#domain-4--revenue-architecture)
@@ -87,6 +88,7 @@ Which architecture patterns each diagram shows. A filled dot means the pattern i
 | [Self-Hosted n8n Platform](#self-hosted-n8n-platform) |  |  | ● | ○ |  | ● |  |  |
 | [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot) |  |  | ● |  |  | ● |  |  |
 | [SpaceDownloadr](#spacedownloadr) | ○ |  | ● | ○ |  | ● |  | ● |
+| [Community & Social Publishing](#community--social-publishing) |  |  | ● | ○ |  | ● |  |  |
 | [Split Placement Network](#split-placement-network) |  |  |  |  |  |  | ● | ○ |
 | [Segmented GTM Funnel](#segmented-gtm-funnel) |  |  |  |  | ● |  |  | ● |
 | [Speed-to-Lead Automation](#speed-to-lead-automation) |  |  | ○ |  |  | ● |  |  |
@@ -138,7 +140,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 </details>
 
 <details>
-<summary><b>API / webhook integration</b> (19 core, 7 supporting)</summary>
+<summary><b>API / webhook integration</b> (20 core, 7 supporting)</summary>
 
 - ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Stripe webhooks post straight into HubSpot workflows
 - ● [Conversion Attribution Pipeline](#conversion-attribution-pipeline): Server-side events to the Meta and Google Ads APIs
@@ -155,6 +157,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 - ● [Self-Hosted n8n Platform](#self-hosted-n8n-platform): Webhook-chained workflows and n8n's own executions API
 - ● [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot): Twitter Spaces lookups, webhook-chained workflows and MySQL
 - ● [SpaceDownloadr](#spacedownloadr): Twitter lookups and a downloader endpoint
+- ● [Community & Social Publishing](#community--social-publishing): Twitter, MonkeyLearn, WordPress and LinkedIn APIs
 - ● [Cell Pay Distribution Platform](#cell-pay-distribution-platform): Gateway and airtime API credentials supplied per partner
 - ● [Pay-by-Phone IVR](#pay-by-phone-ivr): Airtime bought by XML request to the distributor
 - ● [Self-Service Payment Kiosk](#self-service-payment-kiosk): Authorize.net, airtime and SMS services shared with the IVR
@@ -170,7 +173,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 </details>
 
 <details>
-<summary><b>Idempotent import &amp; dedupe</b> (7 core, 4 supporting)</summary>
+<summary><b>Idempotent import &amp; dedupe</b> (7 core, 5 supporting)</summary>
 
 - ● [HubSpot Revenue Data Model](#hubspot-revenue-data-model): One join key and cross-platform IDs tie records to one person and class
 - ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): Unique test key, so retried events update instead of duplicating
@@ -183,6 +186,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 - ○ [Incluzion Platform Map](#incluzion-platform-map): Contact ID and status logged for every import
 - ○ [Self-Hosted n8n Platform](#self-hosted-n8n-platform): Overlap guard stops a second run of the same work
 - ○ [SpaceDownloadr](#spacedownloadr): MySQL check for an existing Space ID
+- ○ [Community & Social Publishing](#community--social-publishing): A function keeps only new tweets
 
 </details>
 
@@ -200,7 +204,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 </details>
 
 <details>
-<summary><b>Event-driven automation</b> (17 core, 1 supporting)</summary>
+<summary><b>Event-driven automation</b> (18 core, 1 supporting)</summary>
 
 - ● [Stripe Revenue Mirror & Payment Routing](#stripe-revenue-mirror--payment-routing): A master router sends buyers to the right fulfillment workflow
 - ● [Conversion Attribution Pipeline](#conversion-attribution-pipeline): A settled payment or lead triggers the ad-platform event
@@ -214,6 +218,7 @@ What each diagram contributes to a pattern. A filled dot is a core example; a ri
 - ● [Self-Hosted n8n Platform](#self-hosted-n8n-platform): Schedules and webhooks start every run
 - ● [Twitter Spaces Discovery Bot](#twitter-spaces-discovery-bot): Eight workflows start each other by webhook
 - ● [SpaceDownloadr](#spacedownloadr): A tagged tweet starts the download request
+- ● [Community & Social Publishing](#community--social-publishing): Schedules start each publishing flow
 - ● [Speed-to-Lead Automation](#speed-to-lead-automation): Opt-in, booking and confirmation each start a branch
 - ● [Pay-by-Phone IVR](#pay-by-phone-ivr): A hangup after choosing an amount triggers a recovery text
 - ● [Self-Service Payment Kiosk](#self-service-payment-kiosk): Card-reader events and timeouts drive the screen
@@ -689,7 +694,7 @@ flowchart LR
 
 <sub>2019 to 2022 · CEO / Founder, then CTO</sub>
 
-A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the five 2021 to 2022 n8n systems are drawn from screen recordings, exports and forum posts.
+A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and \$63K in 2020 revenue, sold as job posts (\$199+), job wrapping and hosted job sites (\$100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the six 2021 to 2022 n8n systems are drawn from screen recordings, exports and forum posts.
 
 ### Domain 1 · Data integration
 
@@ -1159,6 +1164,75 @@ flowchart TD
   E --> P[Download page<br/>20% preview]
   P --> C[Single purchase or monthly pass]
   C --> F[MP3 and host dashboard]
+```
+
+</details>
+
+#### Community & Social Publishing
+
+*Two n8n flows that kept Incluzion's channels active: classified tweets posted into the community, and a job-count summary written for LinkedIn.*
+
+<sub>Source: n8n screen recording (Oct 24, 2021), n8n community threads (Oct 2021 to Jan 2022); diagram redrawn from them · Built the n8n workflows</sub>
+
+**Problem**
+
+A new community needs activity, and a job board needs people to know what was added. The content already existed as tweets about job searching and as counts in the job data.
+
+**Design**
+
+- **Tweets to community:** a schedule searches a Twitter topic, a function keeps new tweets, and they go through one at a time.
+- **Filter first:** a condition skips unwanted tweets before any classifier call, and wait steps pace the rest.
+- **Train as it runs:** each tweet that passes is sent to MonkeyLearn as training data, then classified.
+- **Publish:** matching tweets are posted to WordPress as activity in a community group. Staging copies of the POST step sit beside the live one.
+- **Jobs to LinkedIn:** a summary lists total remote jobs, startups, jobs added in 24 hours and a count per category, with a link to the board.
+
+**What the data showed**
+
+| Measure | Value |
+| --- | --- |
+| Remote jobs in the January 13, 2022 summary | 3,667 |
+| VC-backed startups in the same summary | 864 |
+| Jobs added in the previous 24 hours | 303 |
+| Sum of the category counts | 3,662 |
+
+The category counts come to 5 fewer than the total, so the summary wasn't reconciled before it was written.
+
+**What broke**
+
+- Twitter search, also used by the jobs flows, returned shortened text, which would have cut the words the classifier needed. The full text needs the extended tweet mode.
+- LinkedIn posts worked as a person and failed as the organization with a 403. The app lacked the organization posting permission, which required LinkedIn's Marketing Developer Platform.
+
+**What I'd change**
+
+- Check the total against the category counts before posting.
+- Attribute each community post to its author with a link, and remove it when the tweet is deleted.
+- Request the LinkedIn organization permission before building the flow.
+- Review training data before it is uploaded, so the model doesn't learn from unchecked tweets.
+
+**Patterns:** Content syndication · Text classification · Filter before paid calls · Human-readable reporting · API permission scopes
+
+> "The LinkedIn flow worked for a person and failed for the company page. It wasn't a bug, it was a missing permission. Scopes belong in the design, before anything is built."
+
+![Community and social publishing diagram](diagrams/29-community-social-publishing.svg)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```text
+flowchart TD
+  T[Schedule: tweets on a topic] --> N[Keep new tweets,<br/>one at a time]
+  N --> F{Filtered out?}
+  F -- Yes --> N
+  F -- No --> U[Send text to MonkeyLearn<br/>as training data]
+  U --> K[Classify text]
+  K --> R{Right label?}
+  R -- No --> N
+  R -- Yes --> P[POST to WordPress:<br/>community group activity] --> N
+  J[Job board totals] --> S[Build summary: total, new today,<br/>count by category]
+  S --> L[LinkedIn post]
+  L --> O{Post as}
+  O -- Person --> OK[Published]
+  O -- Organization --> X[403: permission missing]
 ```
 
 </details>

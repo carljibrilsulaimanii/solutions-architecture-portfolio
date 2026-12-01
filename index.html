@@ -101,8 +101,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
   <h1>C. Jibril Sulaiman II<br>Systems &amp; Integration Architecture</h1>
   <p>Original architecture work across three companies and fifteen years: a financial education company's revenue platform (HubSpot, Stripe, community, SMS and ad integrations, current), the Incluzion jobs and community platform (job imports, n8n automation, Amazon Comprehend text classification, a Twitter Spaces discovery bot and a paid Twitter audio bot), and the Pay Cell Systems prepaid payments platform (IVR, kiosk, distributor network). Each record states the problem, the design decisions, the patterns it demonstrates, and a talking point for interviews. Original diagrams are shown where they exist, and revenue platform records link to the public code.</p>
   <div class="meta">
-    <span><b>28</b> systems documented</span>
-    <span><b>35</b> original diagrams</span>
+    <span><b>29</b> systems documented</span>
+    <span><b>36</b> original diagrams</span>
     <span><b>AWS</b> Certified Solutions Architect, Associate</span>
   </div>
 </header>
@@ -136,6 +136,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <tr><td><a href="#n8n-platform">Self-Hosted n8n Platform</a></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td><a href="#spaces-discovery">Twitter Spaces Discovery Bot</a></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td><a href="#spacedownloadr">SpaceDownloadr</a></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td></tr>
+      <tr><td><a href="#publishing">Community &amp; Social Publishing</a></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
       <tr><td><a href="#split">Split Placement Network</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td><span class="dot half"></span></td></tr>
       <tr><td><a href="#gtm">Segmented GTM Funnel</a></td><td></td><td></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td><td><span class="dot"></span></td></tr>
       <tr><td><a href="#lead">Speed-to-Lead Automation</a></td><td></td><td></td><td><span class="dot half"></span></td><td></td><td></td><td><span class="dot"></span></td><td></td><td></td></tr>
@@ -179,7 +180,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot half"></span> <a href="#remote-jobs">Remote-Jobs Signal Pipeline</a>: Search results reshaped to a fixed set of fields</li>
       <li><span class="dot half"></span> <a href="#ivr">Pay-by-Phone IVR</a>: One call-detail record per call</li>
     </ul></details>
-    <details><summary>API / webhook integration <span>19 core, 7 supporting</span></summary><ul>
+    <details><summary>API / webhook integration <span>20 core, 7 supporting</span></summary><ul>
       <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Stripe webhooks post straight into HubSpot workflows</li>
       <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: Server-side events to the Meta and Google Ads APIs</li>
       <li><span class="dot"></span> <a href="#member-lifecycle">Member Lifecycle &amp; Retention</a>: One router for Mighty Networks webhooks, plus Stripe events</li>
@@ -195,6 +196,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot"></span> <a href="#n8n-platform">Self-Hosted n8n Platform</a>: Webhook-chained workflows and n8n's own executions API</li>
       <li><span class="dot"></span> <a href="#spaces-discovery">Twitter Spaces Discovery Bot</a>: Twitter Spaces lookups, webhook-chained workflows and MySQL</li>
       <li><span class="dot"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: Twitter lookups and a downloader endpoint</li>
+      <li><span class="dot"></span> <a href="#publishing">Community &amp; Social Publishing</a>: Twitter, MonkeyLearn, WordPress and LinkedIn APIs</li>
       <li><span class="dot"></span> <a href="#cellpay">Cell Pay Distribution Platform</a>: Gateway and airtime API credentials supplied per partner</li>
       <li><span class="dot"></span> <a href="#ivr">Pay-by-Phone IVR</a>: Airtime bought by XML request to the distributor</li>
       <li><span class="dot"></span> <a href="#kiosk">Self-Service Payment Kiosk</a>: Authorize.net, airtime and SMS services shared with the IVR</li>
@@ -207,7 +209,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: Number and PIN validators sold in bulk, scoped</li>
       <li><span class="dot half"></span> <a href="#features">Feature Marketplace Sketch</a>: Twitter messages and Dropbox delivery</li>
     </ul></details>
-    <details><summary>Idempotent import &amp; dedupe <span>7 core, 4 supporting</span></summary><ul>
+    <details><summary>Idempotent import &amp; dedupe <span>7 core, 5 supporting</span></summary><ul>
       <li><span class="dot"></span> <a href="#hubspot-model">HubSpot Revenue Data Model</a>: One join key and cross-platform IDs tie records to one person and class</li>
       <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: Unique test key, so retried events update instead of duplicating</li>
       <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: One event per settled payment, one per lead</li>
@@ -219,6 +221,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot half"></span> <a href="#platform">Incluzion Platform Map</a>: Contact ID and status logged for every import</li>
       <li><span class="dot half"></span> <a href="#n8n-platform">Self-Hosted n8n Platform</a>: Overlap guard stops a second run of the same work</li>
       <li><span class="dot half"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: MySQL check for an existing Space ID</li>
+      <li><span class="dot half"></span> <a href="#publishing">Community &amp; Social Publishing</a>: A function keeps only new tweets</li>
     </ul></details>
     <details><summary>Multi-tenant / white label <span>5 core, 2 supporting</span></summary><ul>
       <li><span class="dot"></span> <a href="#free-class">Free Class Engine</a>: One configuration record per class, across five subdomains</li>
@@ -229,7 +232,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot half"></span> <a href="#email-infra">Email Infrastructure Re-architecture</a>: Separate sending subdomains keep marketing away from corporate mail</li>
       <li><span class="dot half"></span> <a href="#roadmap">Dealer Portal Roadmap</a>: White-label options for IVR and call center</li>
     </ul></details>
-    <details><summary>Event-driven automation <span>17 core, 1 supporting</span></summary><ul>
+    <details><summary>Event-driven automation <span>18 core, 1 supporting</span></summary><ul>
       <li><span class="dot"></span> <a href="#stripe-mirror">Stripe Revenue Mirror &amp; Payment Routing</a>: A master router sends buyers to the right fulfillment workflow</li>
       <li><span class="dot"></span> <a href="#attribution">Conversion Attribution Pipeline</a>: A settled payment or lead triggers the ad-platform event</li>
       <li><span class="dot"></span> <a href="#free-class">Free Class Engine</a>: Registration, attendance and replay each start their own nurture</li>
@@ -242,6 +245,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
       <li><span class="dot"></span> <a href="#n8n-platform">Self-Hosted n8n Platform</a>: Schedules and webhooks start every run</li>
       <li><span class="dot"></span> <a href="#spaces-discovery">Twitter Spaces Discovery Bot</a>: Eight workflows start each other by webhook</li>
       <li><span class="dot"></span> <a href="#spacedownloadr">SpaceDownloadr</a>: A tagged tweet starts the download request</li>
+      <li><span class="dot"></span> <a href="#publishing">Community &amp; Social Publishing</a>: Schedules start each publishing flow</li>
       <li><span class="dot"></span> <a href="#lead">Speed-to-Lead Automation</a>: Opt-in, booking and confirmation each start a branch</li>
       <li><span class="dot"></span> <a href="#ivr">Pay-by-Phone IVR</a>: A hangup after choosing an amount triggers a recovery text</li>
       <li><span class="dot"></span> <a href="#kiosk">Self-Service Payment Kiosk</a>: Card-reader events and timeouts drive the screen</li>
@@ -727,7 +731,7 @@ flowchart LR
   <div class="era-head">
     <span class="label">2019 to 2022 · CEO / Founder, then CTO</span>
     <h2>Incluzion (Spendwith Corp) and client systems</h2>
-    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the five 2021 to 2022 n8n systems are drawn from screen recordings, exports and forum posts.</p>
+    <p>A remote-work platform for Black and Latinx professionals with four products on one community: a remote jobs board, a services marketplace, a learning platform and the community itself. By March 2021 it had 3,000+ professionals, 300+ remote jobs posted and $63K in 2020 revenue, sold as job posts ($199+), job wrapping and hosted job sites ($100+/mo) and retained search (20%). Most diagrams below are clean redraws of the original Lucid files, linked on each record; the six 2021 to 2022 n8n systems are drawn from screen recordings, exports and forum posts.</p>
   </div>
 
   <!-- DOMAIN 1 -->
@@ -1163,6 +1167,67 @@ flowchart TD
   E --> P[Download page<br/>20% preview]
   P --> C[Single purchase or monthly pass]
   C --> F[MP3 and host dashboard]
+</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys" id="publishing">
+      <div class="sys-head">
+        <h3>Community &amp; Social Publishing</h3>
+        <p class="sub">Two n8n flows that kept Incluzion's channels active: classified tweets posted into the community, and a job-count summary written for LinkedIn.</p>
+        <div class="src"><span>Source: n8n screen recording (Oct 24, 2021), n8n community threads (Oct 2021 to Jan 2022); diagram redrawn from them · Built the n8n workflows</span></div>
+      </div>
+      <div class="sys-body">
+        <div>
+          <h4>Problem</h4>
+          <p>A new community needs activity, and a job board needs people to know what was added. The content already existed as tweets about job searching and as counts in the job data.</p>
+          <h4>Design</h4>
+          <ul>
+            <li><b>Tweets to community:</b> a schedule searches a Twitter topic, a function keeps new tweets, and they go through one at a time.</li>
+            <li><b>Filter first:</b> a condition skips unwanted tweets before any classifier call, and wait steps pace the rest.</li>
+            <li><b>Train as it runs:</b> each tweet that passes is sent to MonkeyLearn as training data, then classified.</li>
+            <li><b>Publish:</b> matching tweets are posted to WordPress as activity in a community group. Staging copies of the POST step sit beside the live one.</li>
+            <li><b>Jobs to LinkedIn:</b> a summary lists total remote jobs, startups, jobs added in 24 hours and a count per category, with a link to the board.</li>
+          </ul>
+          <h4>What the data showed</h4>
+          <ul>
+            <li>Remote jobs in the January 13, 2022 summary: <b>3,667</b></li>
+            <li>VC-backed startups in the same summary: <b>864</b></li>
+            <li>Jobs added in the previous 24 hours: <b>303</b></li>
+            <li>Sum of the category counts: <b>3,662</b></li>
+          </ul>
+          <h4>What broke</h4>
+          <ul>
+            <li>Twitter search, also used by the jobs flows, returned shortened text, which would have cut the words the classifier needed. The full text needs the extended tweet mode.</li>
+            <li>LinkedIn posts worked as a person and failed as the organization with a 403. The app lacked the organization posting permission, which required LinkedIn's Marketing Developer Platform.</li>
+          </ul>
+          <h4>What I'd change</h4>
+          <ul>
+            <li>Check the total against the category counts before posting.</li>
+            <li>Attribute each community post to its author with a link, and remove it when the tweet is deleted.</li>
+            <li>Request the LinkedIn organization permission before building the flow.</li>
+            <li>Review training data before it is uploaded, so the model doesn't learn from unchecked tweets.</li>
+          </ul>
+          <div class="chips"><span class="chip">Content syndication</span><span class="chip">Text classification</span><span class="chip">Filter before paid calls</span><span class="chip">Human-readable reporting</span><span class="chip">API permission scopes</span></div>
+          <p class="talk">"The LinkedIn flow worked for a person and failed for the company page. It wasn't a bug, it was a missing permission. Scopes belong in the design, before anything is built."</p>
+        </div>
+        <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  T[Schedule: tweets on a topic] --> N[Keep new tweets,<br/>one at a time]
+  N --> F{Filtered out?}
+  F -- Yes --> N
+  F -- No --> U[Send text to MonkeyLearn<br/>as training data]
+  U --> K[Classify text]
+  K --> R{Right label?}
+  R -- No --> N
+  R -- Yes --> P[POST to WordPress:<br/>community group activity] --> N
+  J[Job board totals] --> S[Build summary: total, new today,<br/>count by category]
+  S --> L[LinkedIn post]
+  L --> O{Post as}
+  O -- Person --> OK[Published]
+  O -- Organization --> X[403: permission missing]
 </pre>
         </div>
       </div>
