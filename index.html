@@ -825,7 +825,7 @@ flowchart TD
       <div class="sys-head">
         <h3>Getro Job Import Workflow</h3>
         <p class="sub">An n8n test build of the job import: it reads a list of hosted job boards, breaks each into single jobs, filters and classifies them, and posts them to the staging job board.</p>
-        <div class="src"><span>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow and the site's import endpoint</span></div>
+        <div class="src"><span>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022), developer chat (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow; a contract developer wrote the site's import endpoint</span></div>
       </div>
       <div class="sys-body">
         <div>
@@ -851,6 +851,8 @@ flowchart TD
             <li>Rows in the surviving log sheet: <b>3,124, covering 1,487 distinct links</b></li>
             <li>Log rows answered "already exists": <b>1,128</b></li>
             <li>Log rows with no response: <b>1,996</b></li>
+            <li>Jobs processed across 31 Getro boards, by Dec 30, 2021 (developer chat): <b>about 14,000</b></li>
+            <li>Jobs posted to the board and tweeted in one morning, Jan 7, 2022 (developer chat): <b>300+</b></li>
           </ul>
           <p>Filtering first meant 111 classifier calls instead of 1,672.</p>
           <h4>What I'd change</h4>

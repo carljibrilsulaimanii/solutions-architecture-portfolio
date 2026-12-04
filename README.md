@@ -792,7 +792,7 @@ flowchart TD
 
 *An n8n test build of the job import: it reads a list of hosted job boards, breaks each into single jobs, filters and classifies them, and posts them to the staging job board.*
 
-<sub>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow and the site's import endpoint</sub>
+<sub>Source: n8n screen recording (Dec 31, 2021), the workflow's board list and log sheets (Dec 2021 to Jan 2022), developer chat (Dec 2021 to Jan 2022); diagram redrawn from the recording · Built the n8n workflow; a contract developer wrote the site's import endpoint</sub>
 
 **Problem**
 
@@ -820,6 +820,8 @@ The import design needed to run across many Getro-hosted boards. Each board hold
 | Rows in the surviving log sheet | 3,124, covering 1,487 distinct links |
 | Log rows answered "already exists" | 1,128 |
 | Log rows with no response | 1,996 |
+| Jobs processed across 31 Getro boards, by Dec 30, 2021 (developer chat) | about 14,000 |
+| Jobs posted to the board and tweeted in one morning, Jan 7, 2022 (developer chat) | 300+ |
 
 Filtering first meant 111 classifier calls instead of 1,672.
 
